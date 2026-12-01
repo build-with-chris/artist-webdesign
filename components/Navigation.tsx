@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { motion, AnimatePresence } from 'framer-motion'
 import Icon from './ui/Icon'
 import Wordmark from './ui/Wordmark'
 import { ButtonLink } from './ui/Button'
@@ -14,9 +13,14 @@ interface NavigationProps {
 }
 
 export default function Navigation({ language, onLanguageToggle }: NavigationProps) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
+
+  // Das Menue merkt sich, auf welcher Seite es geoeffnet wurde. Wechselt
+  // die Seite, auch ueber Zurueck im Browser, ist es damit von selbst zu.
+  const [menuOpenedOn, setMenuOpenedOn] = useState<string | null>(null)
+  const mobileMenuOpen = menuOpenedOn === pathname
+  const setMobileMenuOpen = (open: boolean) => setMenuOpenedOn(open ? pathname : null)
 
   // Die Leiste startet transparent ueber dem Hero und legt sich erst beim
   // Scrollen als Flaeche darueber. Das gibt dem Bild oben mehr Raum.
@@ -40,13 +44,10 @@ export default function Navigation({ language, onLanguageToggle }: NavigationPro
   // Escape schliesst das Menue.
   useEffect(() => {
     if (!mobileMenuOpen) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMobileMenuOpen(false)
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpenedOn(null)
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [mobileMenuOpen])
-
-  // Beim Seitenwechsel schliessen.
-  useEffect(() => setMobileMenuOpen(false), [pathname])
 
   // Nur die Startseite beginnt mit einem dunklen Hero. Ueber ihm laeuft
   // die Leiste hell und transparent, ueberall sonst steht sie auf der
@@ -107,7 +108,10 @@ export default function Navigation({ language, onLanguageToggle }: NavigationPro
         className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8 md:h-[4.5rem]"
       >
         {/* Wortmarke */}
-        <Link href="/" aria-label="Artist Webdesign, zur Startseite">
+        <Link
+          href="/"
+          aria-label={language === 'de' ? 'Artist Webdesign, zur Startseite' : 'Artist Webdesign, home'}
+        >
           <Wordmark onDark={overDarkHero && !scrolled} />
         </Link>
 
@@ -163,17 +167,12 @@ export default function Navigation({ language, onLanguageToggle }: NavigationPro
 
       {/* Vollbildmenue auf dem Handy. Bewusst ausserhalb des header, damit
           inset-0 sich auf das Fenster bezieht und nicht auf die Leiste. */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+      {mobileMenuOpen && (
+          <div
             role="dialog"
             aria-modal="true"
-            aria-label={language === 'de' ? 'Navigation' : 'Navigation'}
-            className="grain fixed inset-0 z-[100] flex flex-col bg-surface md:hidden"
+            aria-label="Navigation"
+            className="grain fixed inset-0 z-[100] flex animate-fade-in flex-col bg-surface md:hidden"
           >
             <div className="flex h-16 items-center justify-between px-5">
               <Wordmark />
@@ -189,12 +188,10 @@ export default function Navigation({ language, onLanguageToggle }: NavigationPro
             <nav className="flex flex-1 flex-col justify-center px-5">
               <ul>
                 {[{ href: '/', label: t.home }, ...navLinks].map((link, idx) => (
-                  <motion.li
+                  <li
                     key={link.href}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.04 * idx, duration: 0.3, ease: 'easeOut' }}
-                    className="border-b border-line-subtle last:border-0"
+                    style={{ animationDelay: `${0.04 * idx}s` }}
+                    className="animate-fade-up border-b border-line-subtle last:border-0"
                   >
                     <Link
                       href={link.href}
@@ -207,7 +204,7 @@ export default function Navigation({ language, onLanguageToggle }: NavigationPro
                       {link.label}
                       <Icon name="arrow-right" size={20} className="opacity-40" />
                     </Link>
-                  </motion.li>
+                  </li>
                 ))}
               </ul>
             </nav>
@@ -227,9 +224,8 @@ export default function Navigation({ language, onLanguageToggle }: NavigationPro
                   : 'Usually answered the same day'}
               </p>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+      )}
     </>
   )
 }
