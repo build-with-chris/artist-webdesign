@@ -4,6 +4,7 @@ import { ReactNode } from 'react'
 import Navigation from './Navigation'
 import Footer from './Footer'
 import { LanguageProvider, useLanguage } from './LanguageProvider'
+import AgentTools from './AgentTools'
 
 function LayoutContent({ children }: { children: ReactNode }) {
   const { language, toggleLanguage } = useLanguage()
@@ -23,6 +24,7 @@ function LayoutContent({ children }: { children: ReactNode }) {
 export default function ClientLayout({ children }: { children: ReactNode }) {
   return (
     <LanguageProvider>
+      <AgentTools />
       <LayoutContent>{children}</LayoutContent>
     </LanguageProvider>
   )

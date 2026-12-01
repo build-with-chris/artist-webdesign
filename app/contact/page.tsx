@@ -9,6 +9,7 @@ import { Button, ButtonLink } from '@/components/ui/Button'
 import { TextField, TextAreaField } from '@/components/ui/Field'
 import Icon from '@/components/ui/Icon'
 import { site } from '@/lib/site'
+import { registerTools, textResult } from '@/lib/webmcp'
 
 type Errors = Partial<Record<'name' | 'email' | 'message', string>>
 
@@ -28,6 +29,62 @@ export default function ContactPage() {
   const shownAt = useRef(0)
   useEffect(() => {
     shownAt.current = Date.now()
+  }, [])
+
+  // WebMCP: Ein KI-Agent darf das Formular ausfuellen, aber nicht
+  // abschicken. Den Klick auf "Nachricht senden" macht die Person selbst,
+  // nachdem sie gesehen hat, was in ihrem Namen rausgeht.
+  const formRef = useRef<HTMLFormElement>(null)
+  useEffect(() => {
+    const controller = new AbortController()
+    registerTools(
+      [
+        {
+          name: 'fill_contact_form',
+          title: 'Kontaktformular ausfüllen',
+          description:
+            'Fill in the contact form on this page with name, email and message. It does not send anything: the person reviews the form and presses the send button themselves.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              name: { type: 'string', description: 'Full name of the person writing.' },
+              email: { type: 'string', description: 'Email address for the reply.' },
+              message: {
+                type: 'string',
+                description: 'The message, at least 10 characters. German or English.',
+              },
+            },
+            required: ['name', 'email', 'message'],
+          },
+          execute: (input) => {
+            const name = typeof input.name === 'string' ? input.name.trim().slice(0, 100) : ''
+            const email = typeof input.email === 'string' ? input.email.trim().slice(0, 254) : ''
+            const message =
+              typeof input.message === 'string' ? input.message.trim().slice(0, 5000) : ''
+
+            const problems = [
+              !name && 'name is empty',
+              !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) && 'email is not a valid address',
+              message.length < 10 && 'message needs at least 10 characters',
+            ].filter(Boolean)
+            if (problems.length > 0) {
+              return textResult(`Form not filled: ${problems.join('; ')}.`, true)
+            }
+
+            setFormData((prev) => ({ ...prev, name, email, message }))
+            setErrors({})
+            setSubmitStatus('idle')
+            formRef.current?.querySelector<HTMLButtonElement>('button[type="submit"]')?.focus()
+
+            return textResult(
+              'The contact form is filled in but NOT sent. Ask the person to check it and press the send button ("Nachricht senden" / "Send message").'
+            )
+          },
+        },
+      ],
+      controller.signal
+    )
+    return () => controller.abort()
   }, [])
 
   const t = {
@@ -204,7 +261,7 @@ export default function ContactPage() {
           <div className="rounded-lg border border-line-subtle bg-surface-raised p-7 sm:p-9">
             <h2 className="font-display text-display-sm font-normal">{t.formTitle}</h2>
 
-            <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-5">
+            <form ref={formRef} onSubmit={handleSubmit} noValidate className="mt-7 space-y-5">
               <TextField
                 label={t.nameLabel}
                 name="name"

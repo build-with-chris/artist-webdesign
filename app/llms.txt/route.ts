@@ -1,6 +1,7 @@
 import { site } from '@/lib/site'
-import { draftOffer, packages } from '@/lib/packages'
 import { projects } from '@/lib/projects'
+import { packageLines, processSummary } from '@/lib/agents'
+import { skill } from '@/lib/agent-skill'
 
 export const dynamic = 'force-static'
 
@@ -20,15 +21,11 @@ export function GET() {
     '',
     `> Webdesign für Artists und kleine Unternehmen. ${site.owner} entwickelt Websites mit React und Next.js, ohne Baukasten und ohne WordPress. Sitz: ${site.city} bei München, Deutschland.`,
     '',
-    'Ablauf: Kennenlernen per Mail, WhatsApp oder Telefon. Danach ein Fragebogen zu Stil, Farben, Schrift und Zielen. Vor der Entscheidung für ein Paket gibt es einen ersten Design-Entwurf. In der Regel ist die Seite ein bis drei Wochen nach Eingang von Texten und Bildern online. Änderungen im Rahmen der Pflege werden innerhalb von 24 Stunden umgesetzt.',
+    processSummary.de,
     '',
     '## Preise',
     '',
-    ...packages.map(
-      (pkg) =>
-        `- ${pkg.name}: ${pkg.price.de}${pkg.cadence ? ` ${pkg.cadence.de}` : ''}. ${pkg.tagline.de} Enthalten: ${pkg.features.map((f) => f.de).join('; ')}.`
-    ),
-    `- Design-Entwurf: ${draftOffer.price.de}. Wird bei Buchung eines Pakets voll angerechnet. Keine Verpflichtung zur Zusammenarbeit.`,
+    ...packageLines('de').map((line) => `- ${line}`),
     '',
     site.vatNote.de,
     '',
@@ -50,6 +47,11 @@ export function GET() {
     `- E-Mail: ${site.email}`,
     `- Telefon und WhatsApp: ${site.phoneDisplay}`,
     `- Anschrift: ${site.owner}, ${site.street}, ${site.postalCode} ${site.city}`,
+    '',
+    '## Für KI-Agenten',
+    '',
+    `- [Agent Skill: ${skill.title}](${u(skill.path)}): ${skill.summary}`,
+    `- [KI-Katalog](${u('/.well-known/ai-catalog.json')}): Verzeichnis der Ressourcen für Agenten`,
     '',
     '## Rechtliches',
     '',

@@ -39,3 +39,7 @@ liegen in Vercel, lokal in `.env.local` (nie einchecken).
 - `lib/projects.ts`: Referenzprojekte.
 - `lib/seo.ts`: Seitentitel, Beschreibungen und strukturierte Daten.
 - `app/llms.txt/route.ts`: Kurzfassung der Seite für KI-Assistenten.
+- `app/robots.txt/route.ts`: Regeln für Crawler, mit eigenen Gruppen für KI-Bots und `Content-Signal`.
+- `lib/agents.ts`: Preise und Ablauf als Text für llms.txt, Agent Skill und WebMCP.
+- `lib/agent-skill.ts`: der Agent Skill „website-anfragen“ und die Verzeichnisse unter `/.well-known/` (Skill-Index, `ai-catalog.json`, `ard.json`).
+- `lib/webmcp.ts` und `components/AgentTools.tsx`: WebMCP-Tools für KI-Agenten im Browser. Das Tool zum Ausfüllen des Kontaktformulars sitzt in `app/contact/page.tsx` und schickt nichts ab.
