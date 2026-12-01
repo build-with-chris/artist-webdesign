@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = 'Artist Webdesign – Websites für Artists und kleine Unternehmen'
+export const alt = 'Artist Webdesign: Websites für Artists und kleine Unternehmen'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 

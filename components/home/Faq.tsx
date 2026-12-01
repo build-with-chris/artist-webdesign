@@ -3,6 +3,7 @@
 import { Section, SectionHeader } from '../ui/Section'
 import Icon from '../ui/Icon'
 import { ButtonLink } from '../ui/Button'
+import JsonLd from '../JsonLd'
 
 /**
  * Haeufige Fragen als details-Elemente. Die funktionieren ohne JavaScript,
@@ -99,10 +100,7 @@ export default function Faq({ language }: { language: 'de' | 'en' }) {
 
   return (
     <Section id="faq" tone="sunk">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
 
       <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">

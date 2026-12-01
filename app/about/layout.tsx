@@ -1,12 +1,25 @@
 import type { Metadata } from 'next'
+import JsonLd from '@/components/JsonLd'
+import { breadcrumb, pageMetadata, profilePage } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Ueber mich',
-  description: 'Christoph Hermann, Artist und Webentwickler. Warum ich zuerst zuhoere und was das fuer dein Projekt bedeutet.',
-  alternates: { canonical: '/about' },
-  openGraph: { title: 'Ueber mich', description: 'Christoph Hermann, Artist und Webentwickler. Warum ich zuerst zuhoere und was das fuer dein Projekt bedeutet.', url: '/about' },
-}
+const path = '/about'
 
+export const metadata: Metadata = pageMetadata({
+  title: 'Über mich: Christoph Hermann',
+  description:
+    'Ich bin Chris, Artist und Webentwickler aus Finsing bei München. Warum ich zuerst zuhöre und was das für deine Website bedeutet.',
+  path,
+})
+
+// Die strukturierten Daten stehen hinter dem Inhalt. Als erstes Element
+// wuerden sie Next.js beim Seitenwechsel das Hochscrollen verderben, weil
+// ein unsichtbares Skript immer als "schon sichtbar" gilt.
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return children
+  return (
+    <>
+      {children}
+      <JsonLd data={breadcrumb('Über mich', path)} />
+      <JsonLd data={profilePage()} />
+    </>
+  )
 }

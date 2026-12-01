@@ -5,8 +5,11 @@ import Icon from '../ui/Icon'
 
 /**
  * Der Hero traegt auf jeder Bildschirmbreite dieselbe Ueberschrift.
- * Vorher war die h1 nur auf dem Handy im Markup, auf dem Desktop sah der
- * Besucher nur einen Fliesstext und Suchmaschinen fanden keine Hauptzeile.
+ *
+ * Die h1 beginnt mit einer kleinen Zeile, die sagt, worum es geht:
+ * Webdesign fuer Artists und kleine Unternehmen. Der Slogan allein enthielt
+ * keines der Woerter, nach denen jemand sucht. Frueher stand an dieser
+ * Stelle "Plaetze fuer 2026 frei", das war zum Jahresende veraltet.
  *
  * Das Bild kommt als natives picture-Element, damit der Browser genau
  * einen der drei Zuschnitte laedt. Die Abdunkelung ist so gewaehlt, dass
@@ -16,7 +19,7 @@ import Icon from '../ui/Icon'
 export default function Hero({ language }: { language: 'de' | 'en' }) {
   const t = {
     de: {
-      badge: 'Plätze für 2026 frei',
+      kicker: 'Webdesign für Artists und kleine Unternehmen',
       title1: 'Erst',
       titleAccent: 'zuhören,',
       title2: 'dann bauen.',
@@ -30,7 +33,7 @@ export default function Hero({ language }: { language: 'de' | 'en' }) {
       ],
     },
     en: {
-      badge: 'Slots open for 2026',
+      kicker: 'Web design for artists and small businesses',
       title1: 'Listen first,',
       titleAccent: 'then build.',
       title2: '',
@@ -80,12 +83,11 @@ export default function Hero({ language }: { language: 'de' | 'en' }) {
 
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <div className="max-w-3xl animate-fade-up">
-          <p className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-line-strong px-3.5 py-1.5 text-xs font-medium text-ink-secondary backdrop-blur-sm">
-            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" />
-            {t.badge}
-          </p>
-
           <h1 className="font-display text-display-xl font-normal">
+            <span className="mb-7 flex w-fit items-center gap-2.5 rounded-full border border-line-strong px-3.5 py-1.5 font-sans text-xs font-medium not-italic leading-normal tracking-normal text-ink-secondary backdrop-blur-sm">
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" />
+              {t.kicker}
+            </span>
             {t.title1}{' '}
             <span className="italic text-brand">{t.titleAccent}</span>
             {t.title2 && (

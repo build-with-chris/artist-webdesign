@@ -1,12 +1,11 @@
 import type { MetadataRoute } from 'next'
 import { routes, site } from '@/lib/site'
 
+// Ein festes Datum statt "jetzt": Sonst meldet jeder Build alle Seiten als
+// geaendert, und Google lernt, der Angabe nicht mehr zu trauen.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date()
   return routes.map((path) => ({
     url: `${site.url}${path === '/' ? '' : path}`,
-    lastModified: now,
-    changeFrequency: path === '/' ? 'monthly' : 'yearly',
-    priority: path === '/' ? 1 : path === '/start-project' ? 0.9 : 0.7,
+    lastModified: site.updated,
   }))
 }

@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from 'next'
 import { Fraunces, Karla } from 'next/font/google'
 import './globals.css'
 import ClientLayout from '@/components/ClientLayout'
+import JsonLd from '@/components/JsonLd'
 import { site } from '@/lib/site'
+import { siteGraph } from '@/lib/seo'
 
 // Karla traegt Fliesstext und Bedienelemente. Humanistisch geschnitten,
 // mit eigenen Buchstabenformen statt der ueblichen Standardgrotesk.
@@ -21,47 +23,49 @@ const fraunces = Fraunces({
   axes: ['SOFT', 'opsz'],
 })
 
+const homeTitle = 'Webdesign für Artists und kleine Unternehmen | Artist Webdesign'
+const homeDescription =
+  'Websites für Artists und kleine Unternehmen, programmiert statt Baukasten. Onepager ab 500 €, Entwurf für 40 €. Persönlich betreut aus Finsing bei München.'
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: 'Artist Webdesign – Websites für Artists und kleine Unternehmen',
-    template: `%s – ${site.name}`,
+    default: homeTitle,
+    template: `%s | ${site.name}`,
   },
-  description:
-    'Individuell entwickelte Websites statt Baukasten. Schnell, mobil optimiert und persönlich betreut. Erster Design-Entwurf für 40 Euro, anrechenbar auf jedes Paket.',
-  keywords: [
-    'Webdesign',
-    'Website für Künstler',
-    'Webentwicklung',
-    'Next.js',
-    'Onepager',
-    'Website erstellen lassen',
-  ],
-  authors: [{ name: site.owner }],
+  description: homeDescription,
+  applicationName: site.name,
+  authors: [{ name: site.owner, url: '/about' }],
   creator: site.owner,
-  alternates: {
-    canonical: '/',
-    languages: { 'de-DE': '/', 'en-US': '/' },
-  },
+  publisher: site.name,
+  // Die englische Fassung ist nur ein Umschalter auf derselben Adresse,
+  // deshalb gibt es bewusst keine hreflang-Angaben.
+  alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     locale: 'de_DE',
-    url: site.url,
+    url: '/',
     siteName: site.name,
-    title: 'Artist Webdesign – Websites für Artists und kleine Unternehmen',
-    description:
-      'Individuell entwickelte Websites statt Baukasten. Schnell, mobil optimiert und persönlich betreut.',
+    title: homeTitle,
+    description: homeDescription,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Artist Webdesign',
-    description: 'Individuell entwickelte Websites statt Baukasten.',
+    title: homeTitle,
+    description: homeDescription,
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
   },
+  formatDetection: { telephone: false, email: false, address: false },
 }
 
 export const viewport: Viewport = {
@@ -69,29 +73,18 @@ export const viewport: Viewport = {
   colorScheme: 'light',
 }
 
-// Strukturierte Daten. Hilft Suchmaschinen, das Angebot einzuordnen.
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: site.name,
-  description: 'Individuell entwickelte Websites für Artists und kleine Unternehmen.',
-  url: site.url,
-  email: site.email,
-  telephone: site.phone,
-  founder: { '@type': 'Person', name: site.owner },
-  areaServed: { '@type': 'Country', name: 'Deutschland' },
-  address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: site.country },
-  priceRange: '€€',
-}
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="de" className={`${karla.variable} ${fraunces.variable}`}>
+    // data-scroll-behavior: Die Seite scrollt per CSS weich. Ohne diesen
+    // Hinweis scrollt Next.js beim Seitenwechsel ebenfalls weich und landet
+    // dann mitten auf der neuen Seite statt oben.
+    <html
+      lang="de"
+      data-scroll-behavior="smooth"
+      className={`${karla.variable} ${fraunces.variable}`}
+    >
       <body className="bg-surface font-sans text-ink antialiased">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={siteGraph()} />
         <ClientLayout>{children}</ClientLayout>
       </body>
     </html>

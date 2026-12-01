@@ -21,6 +21,7 @@ export default function Footer({ language }: FooterProps) {
     de: {
       tagline:
         'Individuell entwickelte Websites für Artists und kleine Unternehmen. Schlank, schnell, mobil.',
+      location: 'Webdesign aus Finsing bei München',
       sitemap: 'Seiten',
       home: 'Start',
       services: 'Leistungen',
@@ -38,6 +39,7 @@ export default function Footer({ language }: FooterProps) {
     en: {
       tagline:
         'Custom-built websites for artists and small businesses. Lean, fast, mobile.',
+      location: 'Web design from Finsing near Munich',
       sitemap: 'Pages',
       home: 'Home',
       services: 'Services',
@@ -99,6 +101,7 @@ export default function Footer({ language }: FooterProps) {
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-secondary">
               {t.tagline}
             </p>
+            <p className="mt-2 text-sm text-ink-muted">{t.location}</p>
 
             <div className="mt-7 flex flex-col gap-3 text-sm">
               <a

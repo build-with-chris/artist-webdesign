@@ -1,13 +1,12 @@
 /**
- * Die Pakete. Eine Quelle fuer Startseite, Leistungsseite und Fragebogen.
- *
- * Hinweis: Der frueher hinterlegte Zusatz "gilt bis 31.12.2025" beim
- * Basic-Paket ist entfernt, weil das Datum vorbei ist. Eine abgelaufene
- * Frist auf der Seite wirkt wie eine vergessene Baustelle.
+ * Die Pakete. Eine Quelle fuer Startseite, Leistungsseite, strukturierte
+ * Daten und llms.txt.
  */
 export interface Package {
   id: 'basic' | 'advanced' | 'care'
   name: string
+  /** Preis in Euro als Zahl, fuer die strukturierten Daten. */
+  amount: number
   price: { de: string; en: string }
   /** Streichpreis, falls es einen gibt. */
   compare?: { de: string; en: string }
@@ -23,6 +22,7 @@ export const packages: Package[] = [
   {
     id: 'basic',
     name: 'Basic',
+    amount: 500,
     price: { de: '500 €', en: '€500' },
     tagline: {
       de: 'Der solide Start: ein klarer Onepager, der alles Wichtige zeigt.',
@@ -38,6 +38,7 @@ export const packages: Package[] = [
   {
     id: 'advanced',
     name: 'Advanced',
+    amount: 900,
     price: { de: '900 €', en: '€900' },
     compare: { de: 'statt 1400 €', en: 'instead of €1400' },
     tagline: {
@@ -55,6 +56,7 @@ export const packages: Package[] = [
   {
     id: 'care',
     name: 'Hosting und Pflege',
+    amount: 20,
     price: { de: '20 €', en: '€20' },
     cadence: { de: 'pro Monat', en: 'per month' },
     tagline: {
@@ -70,3 +72,6 @@ export const packages: Package[] = [
     addon: true,
   },
 ]
+
+/** Der Design-Entwurf vor der Entscheidung. Wird auf jedes Paket angerechnet. */
+export const draftOffer = { amount: 40, price: { de: '40 €', en: '€40' } } as const

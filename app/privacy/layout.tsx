@@ -1,12 +1,24 @@
 import type { Metadata } from 'next'
+import JsonLd from '@/components/JsonLd'
+import { breadcrumb, pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Datenschutz',
-  description: 'Informationen zur Verarbeitung personenbezogener Daten auf dieser Website.',
-  alternates: { canonical: '/privacy' },
-  openGraph: { title: 'Datenschutz', description: 'Informationen zur Verarbeitung personenbezogener Daten auf dieser Website.', url: '/privacy' },
-}
+const path = '/privacy'
 
+export const metadata: Metadata = pageMetadata({
+  title: 'Datenschutzerklärung',
+  description:
+    'Welche Daten diese Website verarbeitet, wofür und welche Rechte du hast. Keine Cookies, keine Analyse-Tools.',
+  path,
+})
+
+// Die strukturierten Daten stehen hinter dem Inhalt. Als erstes Element
+// wuerden sie Next.js beim Seitenwechsel das Hochscrollen verderben, weil
+// ein unsichtbares Skript immer als "schon sichtbar" gilt.
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return children
+  return (
+    <>
+      {children}
+      <JsonLd data={breadcrumb('Datenschutz', path)} />
+    </>
+  )
 }

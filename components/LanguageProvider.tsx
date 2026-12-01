@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useContext, useEffect, useState, ReactNode } from 'react'
+import { createContext, useContext, useEffect, useSyncExternalStore, ReactNode } from 'react'
 
 type Language = 'de' | 'en'
 
@@ -13,30 +13,58 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined)
 
 const STORAGE_KEY = 'aw-language'
+const listeners = new Set<() => void>()
+
+function subscribe(onChange: () => void) {
+  listeners.add(onChange)
+  window.addEventListener('storage', onChange)
+  return () => {
+    listeners.delete(onChange)
+    window.removeEventListener('storage', onChange)
+  }
+}
+
+/**
+ * Deutsch ist die Grundsprache. Englisch gibt es nur, wenn jemand es
+ * selbst gewaehlt hat.
+ *
+ * Frueher sprang die Seite bei englischer Browsersprache von allein um.
+ * Suchmaschinen rendern mit englischer Browsersprache und bekamen dadurch
+ * die englische Fassung zu sehen, obwohl die Seite deutsch ausgeliefert
+ * und fuer deutsche Suchen gedacht ist.
+ */
+function readStoredLanguage(): Language {
+  try {
+    return window.localStorage.getItem(STORAGE_KEY) === 'en' ? 'en' : 'de'
+  } catch {
+    return 'de'
+  }
+}
+
+// Auf dem Server und beim ersten Rendern im Browser immer Deutsch, damit
+// das ausgelieferte HTML und das hydrierte HTML uebereinstimmen.
+const serverLanguage = (): Language => 'de'
+
+function storeLanguage(lang: Language) {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, lang)
+  } catch {
+    // Privater Modus ohne Speicher: Die Wahl gilt dann nur bis zum Neuladen.
+  }
+  listeners.forEach((notify) => notify())
+}
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>('de')
+  const language = useSyncExternalStore(subscribe, readStoredLanguage, serverLanguage)
 
-  // Erst nach dem Mounten lesen, sonst weicht der Server-HTML vom Client ab.
+  // Das lang-Attribut mitziehen, damit Screenreader die richtige Sprache
+  // vorlesen.
   useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY)
-    if (stored === 'de' || stored === 'en') {
-      setLanguage(stored)
-      return
-    }
-    if (navigator.language.toLowerCase().startsWith('en')) {
-      setLanguage('en')
-    }
-  }, [])
-
-  // Die Wahl merken und das lang-Attribut mitziehen, damit Screenreader
-  // und Suchmaschinen die richtige Sprache annehmen.
-  useEffect(() => {
-    window.localStorage.setItem(STORAGE_KEY, language)
     document.documentElement.lang = language
   }, [language])
 
-  const toggleLanguage = () => setLanguage((prev) => (prev === 'de' ? 'en' : 'de'))
+  const setLanguage = (lang: Language) => storeLanguage(lang)
+  const toggleLanguage = () => storeLanguage(language === 'de' ? 'en' : 'de')
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, toggleLanguage }}>
