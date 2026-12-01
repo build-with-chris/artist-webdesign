@@ -3,9 +3,8 @@ import nodemailer from 'nodemailer'
 import { site } from '@/lib/site'
 
 export const runtime = 'nodejs'
-// Frankfurt statt der Vercel-Voreinstellung Washington: Die Anfragen
-// kommen fast nur aus Deutschland, und die Daten bleiben so in der EU.
-export const preferredRegion = 'fra1'
+// Der Standort Frankfurt steht in vercel.json. preferredRegion an dieser
+// Stelle wirkt bei Node-Funktionen auf Vercel nicht.
 
 /**
  * Nimmt Kontaktnachrichten und Projektanfragen entgegen und schickt sie
