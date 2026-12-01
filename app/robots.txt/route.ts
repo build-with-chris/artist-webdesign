@@ -1,4 +1,5 @@
 import { site } from '@/lib/site'
+import { contentSignal } from '@/lib/agents'
 
 export const dynamic = 'force-static'
 
@@ -18,8 +19,6 @@ export const dynamic = 'force-static'
  * Content-Signal ist eine erklaerte Absicht (Cloudflare, Entwurf), keine
  * Sperre. Google wertet sie nicht aus.
  */
-
-const contentSignal = 'search=yes, ai-input=yes, ai-train=yes'
 
 const groups: { comment: string; agents: string[] }[] = [
   {
@@ -43,7 +42,9 @@ const groups: { comment: string; agents: string[] }[] = [
   },
 ]
 
-const rules = ['Allow: /', 'Disallow: /api/', `Content-Signal: ${contentSignal}`]
+// /md/ ist nur das interne Ziel der Markdown-Fassungen. Oeffentlich sind
+// sie unter /seite.md erreichbar, dort steht auch der Verweis aufs Original.
+const rules = ['Allow: /', 'Disallow: /api/', 'Disallow: /md/', `Content-Signal: ${contentSignal}`]
 
 export function GET() {
   const lines = [

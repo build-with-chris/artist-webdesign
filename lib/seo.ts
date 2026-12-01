@@ -43,7 +43,8 @@ export function pageMetadata({
   return {
     title,
     description,
-    alternates: { canonical: path },
+    // Markdown-Fassung fuer KI-Agenten, siehe next.config.js.
+    alternates: { canonical: path, types: { 'text/markdown': `${path}.md` } },
     openGraph: {
       type: 'website',
       locale: 'de_DE',

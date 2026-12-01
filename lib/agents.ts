@@ -14,6 +14,9 @@ export type Lang = 'de' | 'en'
 
 const u = (path: string) => `${site.url}${path}`
 
+/** Wofuer Inhalte genutzt werden duerfen. Steht in robots.txt und am Markdown. */
+export const contentSignal = 'search=yes, ai-input=yes, ai-train=yes'
+
 export const pages = {
   services: u('/services'),
   portfolio: u('/portfolio'),

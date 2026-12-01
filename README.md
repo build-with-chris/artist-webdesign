@@ -42,4 +42,5 @@ liegen in Vercel, lokal in `.env.local` (nie einchecken).
 - `app/robots.txt/route.ts`: Regeln für Crawler, mit eigenen Gruppen für KI-Bots und `Content-Signal`.
 - `lib/agents.ts`: Preise und Ablauf als Text für llms.txt, Agent Skill und WebMCP.
 - `lib/agent-skill.ts`: der Agent Skill „website-anfragen“ und die Verzeichnisse unter `/.well-known/` (Skill-Index, `ai-catalog.json`, `ard.json`).
+- `lib/page-markdown.ts` und `app/md/[[...path]]/route.ts`: Markdown-Fassung jeder Seite, erreichbar als `/services.md` (Startseite: `/index.md`) oder mit `Accept: text/markdown`. Die Umleitungen und Link-Header stehen in `next.config.js`. Kommt eine Seite dazu, muss sie dort in `pagePattern` und in `routes` in `lib/site.ts` stehen.
 - `lib/webmcp.ts` und `components/AgentTools.tsx`: WebMCP-Tools für KI-Agenten im Browser. Das Tool zum Ausfüllen des Kontaktformulars sitzt in `app/contact/page.tsx` und schickt nichts ab.

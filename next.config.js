@@ -39,6 +39,32 @@ const securityHeaders = [
   },
 ]
 
+// Seiten mit Markdown-Fassung. Muss zu routes in lib/site.ts passen, die
+// Markdown-Route prueft dagegen und antwortet sonst mit 404.
+const pagePattern = [
+  'services',
+  'portfolio',
+  'process',
+  'about',
+  'start-project',
+  'contact',
+  'imprint',
+  'privacy',
+].join('|')
+
+// KI-Agenten koennen dieselbe Adresse als Markdown anfordern. Browser
+// schicken text/markdown nie mit, fuer sie bleibt alles beim Alten.
+const wantsMarkdown = [{ type: 'header', key: 'accept', value: '(.*)text/markdown(.*)' }]
+
+// Verweise im Antwortkopf (RFC 8288), damit Agenten ohne HTML zu lesen
+// die Kurzfassung, den KI-Katalog und die Markdown-Fassung finden.
+const agentLinks = (markdownPath) =>
+  [
+    `<${markdownPath}>; rel="alternate"; type="text/markdown"`,
+    '</llms.txt>; rel="describedby"; type="text/plain"',
+    '</.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/json"',
+  ].join(', ')
+
 const nextConfig = {
   poweredByHeader: false,
   images: {
@@ -46,7 +72,25 @@ const nextConfig = {
     unoptimized: true,
   },
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }]
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      { source: '/', headers: [{ key: 'Link', value: agentLinks('/index.md') }] },
+      {
+        source: `/:page(${pagePattern})`,
+        headers: [{ key: 'Link', value: agentLinks('/:page.md') }],
+      },
+    ]
+  },
+  async rewrites() {
+    return {
+      // Vor den fertigen Seiten pruefen, sonst gewinnt immer das HTML.
+      beforeFiles: [
+        { source: '/', has: wantsMarkdown, destination: '/md' },
+        { source: `/:page(${pagePattern})`, has: wantsMarkdown, destination: '/md/:page' },
+        { source: '/index.md', destination: '/md' },
+        { source: `/:page(${pagePattern}).md`, destination: '/md/:page' },
+      ],
+    }
   },
 }
 

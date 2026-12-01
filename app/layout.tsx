@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   publisher: site.name,
   // Die englische Fassung ist nur ein Umschalter auf derselben Adresse,
   // deshalb gibt es bewusst keine hreflang-Angaben.
-  alternates: { canonical: '/' },
+  alternates: { canonical: '/', types: { 'text/markdown': '/index.md' } },
   openGraph: {
     type: 'website',
     locale: 'de_DE',

@@ -52,7 +52,8 @@ export default function ProcessPreview({ language }: { language: 'de' | 'en' }) 
             )}
             <div className="relative mb-5 flex h-12 w-12 items-center justify-center rounded-md border border-line-strong bg-surface-raised text-brand">
               <Icon name={step.icon} size={22} />
-              <span className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-brand text-[0.65rem] font-bold text-on-brand">
+              {/* Die Ziffer wiederholt nur die Position in der Liste. */}
+              <span aria-hidden className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-brand text-[0.65rem] font-bold text-on-brand">
                 {idx + 1}
               </span>
             </div>
