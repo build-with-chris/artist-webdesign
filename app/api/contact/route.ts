@@ -3,6 +3,9 @@ import nodemailer from 'nodemailer'
 import { site } from '@/lib/site'
 
 export const runtime = 'nodejs'
+// Frankfurt statt der Vercel-Voreinstellung Washington: Die Anfragen
+// kommen fast nur aus Deutschland, und die Daten bleiben so in der EU.
+export const preferredRegion = 'fra1'
 
 /**
  * Nimmt Kontaktnachrichten und Projektanfragen entgegen und schickt sie
@@ -114,8 +117,12 @@ export async function POST(request: NextRequest) {
     return json({ success: false }, 415)
   }
 
+  // Erst die angekuendigte Groesse pruefen, dann gar nicht erst einlesen.
+  if (Number(request.headers.get('content-length')) > MAX_BODY_BYTES) {
+    return json({ success: false }, 413)
+  }
   const raw = await request.text()
-  if (raw.length > MAX_BODY_BYTES) return json({ success: false }, 413)
+  if (Buffer.byteLength(raw) > MAX_BODY_BYTES) return json({ success: false }, 413)
 
   let data: Record<string, unknown>
   try {
