@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
 import { useLanguage } from '@/components/LanguageProvider'
 import PageHeader from '@/components/ui/PageHeader'
 import { Section } from '@/components/ui/Section'
@@ -22,7 +23,12 @@ export default function ContactPage() {
   const [errors, setErrors] = useState<Errors>({})
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const [formStartTime] = useState(Date.now())
+  // Wann das Formular sichtbar wurde. Der Server sortiert Absendungen aus,
+  // die schneller kommen, als ein Mensch tippen kann.
+  const shownAt = useRef(0)
+  useEffect(() => {
+    shownAt.current = Date.now()
+  }, [])
 
   const t = {
     de: {
@@ -41,6 +47,8 @@ export default function ContactPage() {
       successMessage: 'Danke, deine Nachricht ist angekommen. Ich melde mich schnell zurück.',
       errorMessage: 'Da hat etwas nicht geklappt. Versuch es noch einmal oder ruf mich an.',
       required: 'Pflichtfelder sind mit einem Stern gekennzeichnet.',
+      privacyBefore: 'Deine Angaben nutze ich nur, um dir zu antworten. Mehr dazu in der ',
+      privacyLink: 'Datenschutzerklärung',
       directTitle: 'Direkter Draht',
       directText: 'Lieber telefonieren oder per WhatsApp schreiben? Beides geht.',
       phoneLabel: 'Telefon und WhatsApp',
@@ -68,6 +76,8 @@ export default function ContactPage() {
       successMessage: 'Thanks, your message arrived. I will get back to you soon.',
       errorMessage: 'Something went wrong. Try again or give me a call.',
       required: 'Required fields are marked with a star.',
+      privacyBefore: 'I only use your details to reply to you. More in the ',
+      privacyLink: 'privacy policy',
       directTitle: 'Direct line',
       directText: 'Prefer a call or WhatsApp? Both work.',
       phoneLabel: 'Phone and WhatsApp',
@@ -99,12 +109,6 @@ export default function ContactPage() {
     setErrors(found)
     if (Object.keys(found).length > 0) return
 
-    // Zu schnell abgeschickt, um echt getippt zu sein.
-    if (Date.now() - formStartTime < 3000) {
-      setSubmitStatus('error')
-      return
-    }
-
     setIsSubmitting(true)
     setSubmitStatus('idle')
 
@@ -117,7 +121,8 @@ export default function ContactPage() {
           email: formData.email,
           message: formData.message,
           contactType: 'general',
-          formStartTime,
+          website: formData.website,
+          elapsedMs: Date.now() - shownAt.current,
         }),
       })
 
@@ -250,12 +255,18 @@ export default function ContactPage() {
                 {isSubmitting ? t.submitting : t.submitButton}
               </Button>
 
-              <p className="text-xs text-ink-muted">{t.required}</p>
+              <p className="text-xs leading-relaxed text-ink-muted">
+                {t.required} {t.privacyBefore}
+                <Link href="/privacy" className="underline underline-offset-2 hover:text-brand">
+                  {t.privacyLink}
+                </Link>
+                .
+              </p>
 
               {submitStatus === 'success' && (
                 <p
                   role="status"
-                  className="flex items-start gap-2.5 rounded-md border border-green-600/40 bg-green-500/10 p-4 text-sm text-green-300"
+                  className="flex items-start gap-2.5 rounded-md border border-green-700/30 bg-green-50 p-4 text-sm text-green-900"
                 >
                   <Icon name="check" size={18} className="mt-0.5 shrink-0" />
                   {t.successMessage}
@@ -265,7 +276,7 @@ export default function ContactPage() {
               {submitStatus === 'error' && (
                 <p
                   role="alert"
-                  className="rounded-md border border-red-600/40 bg-red-500/10 p-4 text-sm text-red-300"
+                  className="rounded-md border border-red-700/30 bg-red-50 p-4 text-sm text-red-900"
                 >
                   {t.errorMessage}
                 </p>

@@ -73,7 +73,7 @@ export default function PricingCards({ language, variant = 'full' }: PricingCard
 
           {variant === 'full' && !pkg.addon && (
             <ButtonLink
-              href="/start-project"
+              href={`/start-project?paket=${pkg.id}`}
               variant={pkg.featured ? 'primary' : 'secondary'}
               size="lg"
               arrow

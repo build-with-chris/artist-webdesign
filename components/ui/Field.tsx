@@ -15,7 +15,7 @@ const control =
   'transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-brand/60 focus:border-brand/50'
 
 const stateClass = (error?: string) =>
-  error ? 'border-red-500/60' : 'border-line-strong hover:border-line-strong'
+  error ? 'border-red-700/60' : 'border-line-strong hover:border-line-strong'
 
 interface BaseProps {
   label: string
@@ -69,7 +69,7 @@ export function TextField({
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} className="mt-2 text-xs text-red-400">
+        <p id={`${id}-error`} className="mt-2 text-xs text-red-700">
           {error}
         </p>
       )}
@@ -119,7 +119,7 @@ export function TextAreaField({
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} className="mt-2 text-xs text-red-400">
+        <p id={`${id}-error`} className="mt-2 text-xs text-red-700">
           {error}
         </p>
       )}

@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import Link from 'next/link'
 import { Button } from './ui/Button'
 import { TextField, TextAreaField, SelectField, ChoiceTile } from './ui/Field'
 import Icon, { type IconName } from './ui/Icon'
@@ -21,7 +22,6 @@ const emptyForm = {
   usp: '',
   targetAudience: '',
   updateFrequency: '',
-  standOut: '',
   exampleSites: '',
   budget: '',
   timeline: '',
@@ -30,6 +30,28 @@ const emptyForm = {
 
 type FormData = typeof emptyForm
 type Errors = Partial<Record<keyof FormData, string>>
+
+const PACKAGE_IDS = ['basic', 'advanced'] as const
+
+/** Millisekunden seit einem Zeitpunkt. Wird nur beim Absenden gerufen. */
+const msSince = (start: number) => Date.now() - start
+
+/**
+ * Wer auf der Leistungsseite "Dieses Paket anfragen" klickt, landet mit
+ * ?paket=basic oder ?paket=advanced hier. Das Paket ist dann im dritten
+ * Schritt schon ausgewaehlt, statt dass man es ein zweites Mal suchen muss.
+ * Auf dem Server gibt es keine Adresszeile, dort bleibt die Auswahl leer.
+ */
+function usePackageFromUrl(): string {
+  return useSyncExternalStore(
+    () => () => {},
+    () => {
+      const value = new URLSearchParams(window.location.search).get('paket') ?? ''
+      return (PACKAGE_IDS as readonly string[]).includes(value) ? value : ''
+    },
+    () => ''
+  )
+}
 
 /**
  * Der Fragebogen fuehrt jetzt durch drei Etappen statt vierzehn Felder am
@@ -43,7 +65,16 @@ export default function ProjectForm({ language }: ProjectFormProps) {
   const [step, setStep] = useState(0)
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const [formStartTime] = useState(Date.now())
+  // Wann der Fragebogen sichtbar wurde. Der Server sortiert Absendungen
+  // aus, die schneller kommen, als ein Mensch klicken kann.
+  const shownAt = useRef(0)
+  useEffect(() => {
+    shownAt.current = Date.now()
+  }, [])
+
+  const packageFromUrl = usePackageFromUrl()
+  // Eine eigene Auswahl im Formular hat Vorrang vor dem Link.
+  const budget = formData.budget || packageFromUrl
 
   const t = {
     de: {
@@ -149,8 +180,11 @@ export default function ProjectForm({ language }: ProjectFormProps) {
       exampleSitesPlaceholder: 'Links zu Websites, die dir gefallen',
       submitButton: 'Anfrage senden',
       submitting: 'Wird gesendet',
+      submitNote: 'Das Absenden kostet nichts und verpflichtet dich zu nichts. Ich melde mich mit den nächsten Schritten bei dir.',
+      privacyBefore: 'Deine Angaben nutze ich nur für deine Anfrage. Mehr dazu in der ',
+      privacyLink: 'Datenschutzerklärung',
       successTitle: 'Angekommen',
-      successMessage: 'Danke. Ich melde mich schnell mit einem ersten Design-Entwurf.',
+      successMessage: 'Danke, deine Anfrage ist da. Ich schaue mir deine Antworten an und melde mich, meist noch am selben Tag.',
       errorMessage: 'Da hat etwas nicht geklappt. Versuch es noch einmal oder schreib mir direkt.',
       errName: 'Bitte trag deinen Namen ein.',
       errEmail: 'Bitte trag eine gültige E-Mail-Adresse ein.',
@@ -260,8 +294,11 @@ export default function ProjectForm({ language }: ProjectFormProps) {
       exampleSitesPlaceholder: 'Links to websites you like',
       submitButton: 'Send request',
       submitting: 'Sending',
+      submitNote: 'Sending this costs nothing and commits you to nothing. I will get back to you with the next steps.',
+      privacyBefore: 'I only use your details for your request. More in the ',
+      privacyLink: 'privacy policy',
       successTitle: 'Received',
-      successMessage: 'Thank you. I will get back to you soon with a first design draft.',
+      successMessage: 'Thank you, your request is in. I will look at your answers and get back to you, usually the same day.',
       errorMessage: 'Something went wrong. Try again or write to me directly.',
       errName: 'Please enter your name.',
       errEmail: 'Please enter a valid email address.',
@@ -308,7 +345,12 @@ export default function ProjectForm({ language }: ProjectFormProps) {
   const handleNext = () => {
     const found = validateStep(step)
     setErrors(found)
-    if (Object.keys(found).length > 0) return
+    if (Object.keys(found).length > 0) {
+      // Die Fehler stehen oben, der Knopf unten. Ohne Sprung sieht es so
+      // aus, als passiere beim Klick nichts.
+      document.getElementById('fragebogen')?.scrollIntoView({ block: 'start' })
+      return
+    }
     goToStep(Math.min(step + 1, totalSteps - 1))
   }
 
@@ -324,11 +366,6 @@ export default function ProjectForm({ language }: ProjectFormProps) {
       return
     }
 
-    if (Date.now() - formStartTime < 3000) {
-      setSubmitStatus('error')
-      return
-    }
-
     setIsSubmitting(true)
     setSubmitStatus('idle')
 
@@ -336,7 +373,11 @@ export default function ProjectForm({ language }: ProjectFormProps) {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, formStartTime }),
+        body: JSON.stringify({
+          ...formData,
+          budget,
+          elapsedMs: msSince(shownAt.current),
+        }),
       })
 
       const data = await response.json()
@@ -344,6 +385,9 @@ export default function ProjectForm({ language }: ProjectFormProps) {
 
       setSubmitStatus('success')
       setFormData(emptyForm)
+      // Die Bestaetigung steht oben. Ohne Sprung sieht man nach dem Klick
+      // nur den Footer und weiss nicht, ob es geklappt hat.
+      window.scrollTo({ top: 0 })
     } catch (error) {
       console.error('Form submission error:', error)
       setSubmitStatus('error')
@@ -463,7 +507,7 @@ export default function ProjectForm({ language }: ProjectFormProps) {
                   </ChoiceTile>
                 ))}
               </div>
-              {errors.scope && <p className="mt-2 text-xs text-red-400">{errors.scope}</p>}
+              {errors.scope && <p className="mt-2 text-xs text-red-700">{errors.scope}</p>}
             </fieldset>
 
             <fieldset>
@@ -569,7 +613,7 @@ export default function ProjectForm({ language }: ProjectFormProps) {
                 {t.budgetOptions.map((option) => (
                   <ChoiceTile
                     key={option.value}
-                    selected={formData.budget === option.value}
+                    selected={budget === option.value}
                     onClick={() => set('budget', option.value)}
                   >
                     <span className="block font-semibold text-ink">{option.label}</span>
@@ -649,12 +693,23 @@ export default function ProjectForm({ language }: ProjectFormProps) {
 
         {/* Navigation zwischen den Schritten */}
         <div className="flex flex-col gap-3 border-t border-line-subtle pt-8 sm:flex-row-reverse sm:items-center sm:justify-start">
+          {/* Die getrennten keys sind wichtig: Ohne sie verwendet React
+              denselben Knopf weiter und macht ihn noch waehrend des Klicks
+              auf "Weiter" zum Absendeknopf. Der Browser schickte dann den
+              Fragebogen ab, bevor Schritt 3 ueberhaupt zu sehen war. */}
           {step < totalSteps - 1 ? (
-            <Button size="lg" arrow onClick={handleNext} className="sm:min-w-48">
+            <Button key="next" size="lg" arrow onClick={handleNext} className="sm:min-w-48">
               {t.next}
             </Button>
           ) : (
-            <Button type="submit" size="lg" arrow disabled={isSubmitting} className="sm:min-w-48">
+            <Button
+              key="submit"
+              type="submit"
+              size="lg"
+              arrow
+              disabled={isSubmitting}
+              className="sm:min-w-48"
+            >
               {isSubmitting ? t.submitting : t.submitButton}
             </Button>
           )}
@@ -666,10 +721,23 @@ export default function ProjectForm({ language }: ProjectFormProps) {
           )}
         </div>
 
+        {step === totalSteps - 1 && (
+          <div className="-mt-4 space-y-2 text-xs leading-relaxed text-ink-muted">
+            <p>{t.submitNote}</p>
+            <p>
+              {t.privacyBefore}
+              <Link href="/privacy" className="underline underline-offset-2 hover:text-brand">
+                {t.privacyLink}
+              </Link>
+              .
+            </p>
+          </div>
+        )}
+
         {submitStatus === 'error' && (
           <p
             role="alert"
-            className="rounded-md border border-red-600/40 bg-red-500/10 p-4 text-sm text-red-300"
+            className="rounded-md border border-red-700/30 bg-red-50 p-4 text-sm text-red-900"
           >
             {t.errorMessage}
           </p>
