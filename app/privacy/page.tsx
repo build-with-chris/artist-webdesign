@@ -1,75 +1,103 @@
 'use client'
+import Link from 'next/link'
 import { useLanguage } from '@/components/LanguageProvider'
 import PageHeader from '@/components/ui/PageHeader'
 import { Section } from '@/components/ui/Section'
+import { site } from '@/lib/site'
 
 export default function PrivacyPage() {
   const { language } = useLanguage()
 
+  const controller = `${site.owner}\n${site.name}\n${site.street}\n${site.postalCode} ${site.city}`
+
   const content = {
     de: {
       title: 'Datenschutzerklärung',
-      section1: {
-        title: '1. Verantwortlicher',
-        content: 'Christoph Hermann\nKiebitzweg 12a\n85464 Finsing\nE-Mail: chris.hermann9397@gmail.com',
-      },
-      section2: {
-        title: '2. Zweck dieser Website',
-        content: 'Diese Website dient rein informatorischen Zwecken. Es werden keine geschäftlichen Leistungen angeboten. Eine Verarbeitung personenbezogener Daten findet nur im technisch notwendigen Umfang statt (z. B. Server-Logs und Kontaktformular).',
-      },
-      section3: {
-        title: '3. Hosting durch Vercel',
-        content: 'Die Website wird von Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA gehostet. Beim Aufruf der Seite werden technisch notwendige Daten (z. B. IP-Adresse, Browsertyp, Datum / Uhrzeit des Zugriffs) temporär gespeichert, um den sicheren Betrieb zu gewährleisten. Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an technischer Stabilität).\n\nVercel kann Daten in die USA übertragen. Vercel ist nach dem EU-US Data Privacy Framework zertifiziert, wodurch ein angemessenes Datenschutzniveau sichergestellt ist. Weitere Informationen findest du in der Datenschutzerklärung von Vercel.',
-      },
-      section4: {
-        title: '4. Kontaktformular',
-        content: 'Wenn du mich über das Kontaktformular kontaktierst, werden die von dir eingegebenen Daten (z. B. Name, E-Mail, Nachricht) ausschließlich zur Bearbeitung deiner Anfrage genutzt und nicht weitergegeben.\nRechtsgrundlage: Art. 6 Abs. 1 lit. a und b DSGVO.\nDeine Daten werden gelöscht, sobald deine Anfrage abgeschlossen ist und keine gesetzlichen Aufbewahrungspflichten bestehen.',
-      },
-      section5: {
-        title: '5. Keine Analyse- oder Trackingtools',
-        content: 'Diese Website verwendet keine Cookies zu Analysezwecken und keine Tools wie Google Analytics. Es erfolgt keine Weitergabe personenbezogener Daten an Dritte zu Werbezwecken.',
-      },
-      section6: {
-        title: '6. Rechte der betroffenen Personen',
-        content: 'Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Widerspruch nach den Artikeln 15–21 DSGVO.\nAnfragen bitte an: chris.hermann9397@gmail.com',
-      },
-      section7: {
-        title: '7. Hinweis zum rechtlichen Status',
-        content: 'Da diese Website kein kommerzielles Angebot darstellt und kein Gewerbebetrieb geführt wird, erfolgt der Betrieb ausschließlich auf privater, nicht-geschäftlicher Basis. Eine Haftung für etwaige Schäden oder Rechtsfolgen aus der Nutzung der Seite ist ausgeschlossen, soweit gesetzlich zulässig.',
-      },
-      lastUpdated: '(Stand: Oktober 2025)',
+      sections: [
+        {
+          title: '1. Verantwortlicher',
+          body: `${controller}\nTelefon: ${site.phoneDisplay}\nE-Mail: ${site.email}`,
+        },
+        {
+          title: '2. Worum es geht',
+          body: 'Auf dieser Website stelle ich mein Angebot als Webdesigner vor. Personenbezogene Daten verarbeite ich nur, soweit das für den Betrieb der Seite und für deine Anfrage nötig ist. Cookies setzt die Seite nicht.',
+        },
+        {
+          title: '3. Hosting durch Vercel',
+          body: 'Die Website liegt bei Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, USA. Beim Aufruf einer Seite verarbeitet Vercel technisch nötige Daten wie IP-Adresse, Datum und Uhrzeit, die aufgerufene Adresse und den Browsertyp. Das dient dem sicheren und stabilen Betrieb der Seite.\n\nRechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse ist eine erreichbare und sichere Website.\n\nVercel kann Daten in die USA übertragen. Vercel ist nach dem EU-US Data Privacy Framework zertifiziert.',
+        },
+        {
+          title: '4. Kontaktformular und Fragebogen',
+          body: 'Schickst du mir eine Nachricht über das Kontaktformular oder füllst du den Fragebogen aus, verarbeite ich die Angaben, die du dort machst: Name, E-Mail-Adresse und deine Nachricht beziehungsweise deine Antworten. Ich nutze sie nur, um deine Anfrage zu beantworten und ein mögliches Projekt mit dir zu planen. Ich gebe sie nicht weiter.\n\nDie Angaben gehen als E-Mail an mein Postfach bei Google (Gmail). Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Google kann Daten auch in den USA verarbeiten. Die Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert.\n\nRechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO, wenn es um einen möglichen Auftrag geht, sonst Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse ist, Anfragen beantworten zu können.\n\nIch lösche die Angaben, sobald deine Anfrage erledigt ist. Wird daraus ein Auftrag, bewahre ich die Unterlagen so lange auf, wie es die steuer- und handelsrechtlichen Fristen verlangen.',
+        },
+        {
+          title: '5. E-Mail, Telefon und WhatsApp',
+          body: 'Schreibst du mir eine E-Mail oder rufst du an, gilt dasselbe wie beim Kontaktformular.\n\nSchreibst du mir über WhatsApp, läuft die Nachricht über WhatsApp Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Irland. Dort gelten zusätzlich die Datenschutzbestimmungen von WhatsApp. Wenn du das nicht möchtest, nimm lieber E-Mail, Telefon oder das Formular.',
+        },
+        {
+          title: '6. Schriften und Sprachwahl',
+          body: 'Alle Schriften liegen auf dem Server dieser Website. Beim Aufruf entsteht keine Verbindung zu Google Fonts oder anderen Schriftanbietern.\n\nWechselst du die Sprache, merkt sich dein Browser diese Wahl im lokalen Speicher (localStorage). Dabei wird nichts an mich übertragen. Das ist für die Funktion nötig, die du ausdrücklich nutzt (§ 25 Abs. 2 Nr. 2 TDDDG).',
+        },
+        {
+          title: '7. Keine Analyse und keine Werbung',
+          body: 'Ich setze keine Analyse- oder Trackingwerkzeuge wie Google Analytics ein und gebe keine Daten zu Werbezwecken weiter.',
+        },
+        {
+          title: '8. Links zu anderen Websites',
+          body: 'Die Projektseite verlinkt auf Websites meiner Kunden. Erst wenn du einen Link anklickst, verlässt du diese Seite. Ab dann gilt die Datenschutzerklärung der jeweiligen Website.',
+        },
+        {
+          title: '9. Deine Rechte',
+          body: `Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Eine kurze Nachricht an ${site.email} genügt.\n\nDu kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren. Für mich zuständig ist das Bayerische Landesamt für Datenschutzaufsicht, Promenade 18, 91522 Ansbach.`,
+        },
+      ],
+      lastUpdated: 'Stand: Dezember 2026',
+      imprintHint: 'Angaben zum Anbieter stehen im ',
+      imprintLink: 'Impressum',
     },
     en: {
       title: 'Privacy Policy',
-      section1: {
-        title: '1. Responsible Party',
-        content: 'Christoph Hermann\nKiebitzweg 12a\n85464 Finsing\nEmail: chris.hermann9397@gmail.com',
-      },
-      section2: {
-        title: '2. Purpose of this Website',
-        content: 'This website serves purely informational purposes. No commercial services are offered. Processing of personal data only takes place to the technically necessary extent (e.g., server logs and contact form).',
-      },
-      section3: {
-        title: '3. Hosting by Vercel',
-        content: 'The website is hosted by Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA. When accessing the site, technically necessary data (e.g., IP address, browser type, date/time of access) is temporarily stored to ensure secure operation. Processing is based on Art. 6 Para. 1 lit. f GDPR (legitimate interest in technical stability).\n\nVercel may transfer data to the USA. Vercel is certified under the EU-US Data Privacy Framework, ensuring an adequate level of data protection. For more information, see Vercel\'s privacy policy.',
-      },
-      section4: {
-        title: '4. Contact Form',
-        content: 'If you contact me via the contact form, the data you enter (e.g., name, email, message) will be used exclusively to process your inquiry and will not be shared.\nLegal basis: Art. 6 Para. 1 lit. a and b GDPR.\nYour data will be deleted as soon as your inquiry is completed and there are no legal retention obligations.',
-      },
-      section5: {
-        title: '5. No Analysis or Tracking Tools',
-        content: 'This website does not use cookies for analysis purposes and no tools like Google Analytics. There is no sharing of personal data with third parties for advertising purposes.',
-      },
-      section6: {
-        title: '6. Rights of Data Subjects',
-        content: 'You have the right to information, correction, deletion, restriction of processing, and objection according to Articles 15-21 GDPR.\nPlease send inquiries to: chris.hermann9397@gmail.com',
-      },
-      section7: {
-        title: '7. Note on Legal Status',
-        content: 'Since this website does not represent a commercial offering and no business is conducted, the operation takes place exclusively on a private, non-commercial basis. Liability for any damages or legal consequences arising from the use of the site is excluded to the extent legally permissible.',
-      },
-      lastUpdated: '(As of: October 2025)',
+      sections: [
+        {
+          title: '1. Controller',
+          body: `${controller}\nPhone: ${site.phoneDisplay}\nEmail: ${site.email}`,
+        },
+        {
+          title: '2. What this is about',
+          body: 'On this website I present my services as a web designer. I only process personal data as far as it is needed to run the site and to handle your request. The site does not set cookies.',
+        },
+        {
+          title: '3. Hosting by Vercel',
+          body: 'The website is hosted by Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, USA. When you open a page, Vercel processes technically necessary data such as your IP address, date and time, the requested address and your browser type. This keeps the site secure and stable.\n\nLegal basis: Art. 6 (1) (f) GDPR. My legitimate interest is a reachable and secure website.\n\nVercel may transfer data to the USA. Vercel is certified under the EU-US Data Privacy Framework.',
+        },
+        {
+          title: '4. Contact form and questionnaire',
+          body: 'If you send me a message through the contact form or fill out the questionnaire, I process the details you enter there: name, email address and your message or answers. I only use them to reply to your request and to plan a possible project with you. I do not pass them on.\n\nThe details reach my mailbox at Google (Gmail) by email. The provider is Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Google may also process data in the USA. Google LLC is certified under the EU-US Data Privacy Framework.\n\nLegal basis: Art. 6 (1) (b) GDPR where a possible order is concerned, otherwise Art. 6 (1) (f) GDPR. My legitimate interest is being able to answer requests.\n\nI delete the details once your request is settled. If it leads to an order, I keep the records for as long as tax and commercial law requires.',
+        },
+        {
+          title: '5. Email, phone and WhatsApp',
+          body: 'If you email or call me, the same applies as for the contact form.\n\nIf you write to me on WhatsApp, the message goes through WhatsApp Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Ireland, and WhatsApp\'s privacy policy applies as well. If you do not want that, please use email, phone or the form instead.',
+        },
+        {
+          title: '6. Fonts and language choice',
+          body: 'All fonts are served from this website\'s own server. Opening the site does not connect you to Google Fonts or any other font provider.\n\nIf you switch the language, your browser stores that choice in local storage. Nothing is sent to me. This is necessary for a function you actively use (§ 25 (2) no. 2 TDDDG).',
+        },
+        {
+          title: '7. No analytics, no advertising',
+          body: 'I do not use analytics or tracking tools such as Google Analytics and I do not pass on data for advertising.',
+        },
+        {
+          title: '8. Links to other websites',
+          body: 'The work page links to my clients\' websites. You only leave this site when you click such a link. From then on, that website\'s privacy policy applies.',
+        },
+        {
+          title: '9. Your rights',
+          body: `You have the right to access, rectification, erasure, restriction of processing, data portability and objection (Art. 15 to 21 GDPR). A short message to ${site.email} is enough.\n\nYou can also lodge a complaint with a data protection authority. The authority responsible for me is the Bayerisches Landesamt für Datenschutzaufsicht, Promenade 18, 91522 Ansbach, Germany.`,
+        },
+      ],
+      lastUpdated: 'As of: December 2026',
+      imprintHint: 'Details about the provider are in the ',
+      imprintLink: 'imprint',
     },
   }[language]
 
@@ -79,65 +107,21 @@ export default function PrivacyPage() {
 
       <Section>
         <div className="max-w-prose space-y-10">
-          <section>
-            <h2 className="mb-4 text-display-sm font-semibold text-ink">
-              {content.section1.title}
-            </h2>
-            <div className="whitespace-pre-line leading-relaxed text-ink-secondary">
-              {content.section1.content}
-            </div>
-          </section>
-          <section>
-            <h2 className="mb-4 text-display-sm font-semibold text-ink">
-              {content.section2.title}
-            </h2>
-            <div className="whitespace-pre-line leading-relaxed text-ink-secondary">
-              {content.section2.content}
-            </div>
-          </section>
-          <section>
-            <h2 className="mb-4 text-display-sm font-semibold text-ink">
-              {content.section3.title}
-            </h2>
-            <div className="whitespace-pre-line leading-relaxed text-ink-secondary">
-              {content.section3.content}
-            </div>
-          </section>
-          <section>
-            <h2 className="mb-4 text-display-sm font-semibold text-ink">
-              {content.section4.title}
-            </h2>
-            <div className="whitespace-pre-line leading-relaxed text-ink-secondary">
-              {content.section4.content}
-            </div>
-          </section>
-          <section>
-            <h2 className="mb-4 text-display-sm font-semibold text-ink">
-              {content.section5.title}
-            </h2>
-            <div className="whitespace-pre-line leading-relaxed text-ink-secondary">
-              {content.section5.content}
-            </div>
-          </section>
-          <section>
-            <h2 className="mb-4 text-display-sm font-semibold text-ink">
-              {content.section6.title}
-            </h2>
-            <div className="whitespace-pre-line leading-relaxed text-ink-secondary">
-              {content.section6.content}
-            </div>
-          </section>
-          <section>
-            <h2 className="mb-4 text-display-sm font-semibold text-ink">
-              {content.section7.title}
-            </h2>
-            <div className="whitespace-pre-line leading-relaxed text-ink-secondary">
-              {content.section7.content}
-            </div>
-          </section>
+          {content.sections.map((section) => (
+            <section key={section.title}>
+              <h2 className="mb-4 text-display-sm font-semibold text-ink">{section.title}</h2>
+              <p className="whitespace-pre-line leading-relaxed text-ink-secondary">
+                {section.body}
+              </p>
+            </section>
+          ))}
 
           <p className="border-t border-line-subtle pt-8 text-sm text-ink-muted">
-            {content.lastUpdated}
+            {content.lastUpdated}. {content.imprintHint}
+            <Link href="/imprint" className="underline underline-offset-2 hover:text-brand">
+              {content.imprintLink}
+            </Link>
+            .
           </p>
         </div>
       </Section>
