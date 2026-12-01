@@ -7,14 +7,15 @@ export const dynamic = 'force-static'
  * robots.txt als eigene Route statt ueber app/robots.ts: Next.js kennt die
  * Zeile Content-Signal nicht und wuerde sie nicht ausgeben.
  *
- * Alle duerfen alles lesen ausser der Formular-Schnittstelle. Das gilt
+ * Alle duerfen alles lesen ausser der Formular-Schnittstelle. Die Lese-API
+ * unter /api/v1 ist ausdruecklich fuer Programme da und bleibt offen. Das gilt
  * fuer Suchmaschinen, KI-Suchen, KI-Assistenten und auch fuers Training.
  *
  * Warum dann ueberhaupt eigene Gruppen fuer KI-Bots? Ein Bot, dessen Name
  * in einer Gruppe steht, liest nur diese Gruppe und ignoriert die mit dem
  * Stern (RFC 9309). Die Gruppen halten fest, dass die Freigabe Absicht ist,
  * und machen spaeter eine Aenderung pro Zweck einfach. Jede Gruppe braucht
- * deshalb alle Regeln selbst, auch das Disallow fuer /api/.
+ * deshalb alle Regeln selbst, auch das Disallow fuer /api/contact.
  *
  * Content-Signal ist eine erklaerte Absicht (Cloudflare, Entwurf), keine
  * Sperre. Google wertet sie nicht aus.
@@ -44,12 +45,17 @@ const groups: { comment: string; agents: string[] }[] = [
 
 // /md/ ist nur das interne Ziel der Markdown-Fassungen. Oeffentlich sind
 // sie unter /seite.md erreichbar, dort steht auch der Verweis aufs Original.
-const rules = ['Allow: /', 'Disallow: /api/', 'Disallow: /md/', `Content-Signal: ${contentSignal}`]
+const rules = [
+  'Allow: /',
+  'Disallow: /api/contact',
+  'Disallow: /md/',
+  `Content-Signal: ${contentSignal}`,
+]
 
 export function GET() {
   const lines = [
     '# Alle Suchmaschinen und KI-Dienste duerfen die Seite lesen.',
-    '# Nur die Formular-Schnittstelle unter /api/ bleibt aussen vor.',
+    '# Nur die Formular-Schnittstelle unter /api/contact bleibt aussen vor.',
     'User-Agent: *',
     ...rules,
     '',

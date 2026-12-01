@@ -43,4 +43,5 @@ liegen in Vercel, lokal in `.env.local` (nie einchecken).
 - `lib/agents.ts`: Preise und Ablauf als Text für llms.txt, Agent Skill und WebMCP.
 - `lib/agent-skill.ts`: der Agent Skill „website-anfragen“ und die Verzeichnisse unter `/.well-known/` (Skill-Index, `ai-catalog.json`, `ard.json`).
 - `lib/page-markdown.ts` und `app/md/[[...path]]/route.ts`: Markdown-Fassung jeder Seite, erreichbar als `/services.md` (Startseite: `/index.md`) oder mit `Accept: text/markdown`. Die Umleitungen und Link-Header stehen in `next.config.js`. Kommt eine Seite dazu, muss sie dort in `pagePattern` und in `routes` in `lib/site.ts` stehen.
+- `lib/public-api.ts` und `app/api/v1/`: öffentliche Lese-API (Pakete, Projekte, Kontakt, Status) mit OpenAPI-Beschreibung und Doku. Gefunden wird sie über `/.well-known/api-catalog` (RFC 9727). Ändert sich die Form einer Antwort, muss das Schema in `openApi()` mit.
 - `lib/webmcp.ts` und `components/AgentTools.tsx`: WebMCP-Tools für KI-Agenten im Browser. Das Tool zum Ausfüllen des Kontaktformulars sitzt in `app/contact/page.tsx` und schickt nichts ab.

@@ -57,12 +57,14 @@ const pagePattern = [
 const wantsMarkdown = [{ type: 'header', key: 'accept', value: '(.*)text/markdown(.*)' }]
 
 // Verweise im Antwortkopf (RFC 8288), damit Agenten ohne HTML zu lesen
-// die Kurzfassung, den KI-Katalog und die Markdown-Fassung finden.
+// die Kurzfassung, den KI-Katalog, den API-Katalog und die Markdown-Fassung
+// finden.
 const agentLinks = (markdownPath) =>
   [
     `<${markdownPath}>; rel="alternate"; type="text/markdown"`,
     '</llms.txt>; rel="describedby"; type="text/plain"',
     '</.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/json"',
+    '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
   ].join(', ')
 
 const nextConfig = {

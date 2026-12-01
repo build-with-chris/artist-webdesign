@@ -52,6 +52,7 @@ export function GET() {
     '',
     `- [Agent Skill: ${skill.title}](${u(skill.path)}): ${skill.summary}`,
     `- [KI-Katalog](${u('/.well-known/ai-catalog.json')}): Verzeichnis der Ressourcen für Agenten`,
+    `- [Lese-API](${u('/api/v1/docs')}): Pakete, Projekte und Kontakt als JSON, ohne Anmeldung`,
     '',
     '## Rechtliches',
     '',

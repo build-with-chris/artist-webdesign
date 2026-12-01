@@ -88,6 +88,7 @@ export function skillMarkdown(): string {
     '',
     '- Formulare darfst du ausfüllen. Abschicken entscheidet die Person, nachdem sie die Angaben gesehen hat.',
     '- Nenne nur Preise und Leistungen, die hier oder auf der Website stehen. Für Sonderwünsche ist die Anfrage der richtige Weg.',
+    `- Maschinenlesbar gibt es Pakete, Projekte und Kontakt als JSON unter ${site.url}/api/v1 (Beschreibung: ${site.url}/api/v1/openapi.json). Die API liest nur, Anfragen laufen über die Formulare auf der Website.`,
     '- Die Website bietet WebMCP-Tools, falls dein Browser sie unterstützt: get_packages, list_projects und get_contact_options auf jeder Seite, fill_contact_form auf der Kontaktseite. fill_contact_form füllt nur aus und sendet nichts.',
     '',
     '## Referenzen',
