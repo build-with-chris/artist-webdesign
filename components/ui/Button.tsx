@@ -34,35 +34,17 @@ interface CommonProps {
 const cls = ({ variant = 'primary', size = 'md', className = '' }: CommonProps) =>
   `${base} ${variants[variant]} ${sizes[size]} ${className}`
 
-export function ButtonLink({
-  href,
-  external,
-  ...props
-}: CommonProps & { href: string; external?: boolean }) {
-  const inner = (
-    <>
+export function ButtonLink({ href, ...props }: CommonProps & { href: string }) {
+  return (
+    <Link href={href} className={cls(props)}>
       {props.children}
       {props.arrow && (
         <Icon
-          name={external ? 'arrow-up-right' : 'arrow-right'}
+          name="arrow-right"
           size={18}
           className="transition-transform duration-200 ease-out group-hover:translate-x-0.5"
         />
       )}
-    </>
-  )
-
-  if (external) {
-    return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={cls(props)}>
-        {inner}
-      </a>
-    )
-  }
-
-  return (
-    <Link href={href} className={cls(props)}>
-      {inner}
     </Link>
   )
 }

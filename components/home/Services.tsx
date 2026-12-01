@@ -69,7 +69,6 @@ export default function Services({ language }: { language: 'de' | 'en' }) {
         {t.items.map((item) => (
           <Card
             key={item.title}
-            interactive
             className="md:row-span-4 md:grid md:grid-rows-subgrid"
           >
             <CardIcon>

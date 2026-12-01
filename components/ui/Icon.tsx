@@ -28,14 +28,10 @@ export type IconName =
   | 'euro'
   | 'ticket'
   | 'star'
-  | 'users'
-  | 'globe'
   | 'shield'
   | 'gauge'
   | 'phone-mobile'
-  | 'search'
   | 'plus'
-  | 'minus'
 
 const paths: Record<IconName, React.ReactNode> = {
   'arrow-right': <path d="M5 12h14m0 0-5.5-5.5M19 12l-5.5 5.5" />,
@@ -112,18 +108,6 @@ const paths: Record<IconName, React.ReactNode> = {
     </>
   ),
   star: <path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8L12 3.5Z" />,
-  users: (
-    <>
-      <circle cx="9" cy="8" r="3.5" />
-      <path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14.4a6.5 6.5 0 0 1 3.5 5.6" />
-    </>
-  ),
-  globe: (
-    <>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M3.3 9.5h17.4M3.3 14.5h17.4M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z" />
-    </>
-  ),
   shield: <path d="M12 3 4.5 6v6c0 4.4 3 8 7.5 9 4.5-1 7.5-4.6 7.5-9V6L12 3Zm-3 8.8 2.2 2.2L15 10" />,
   gauge: (
     <>
@@ -138,14 +122,7 @@ const paths: Record<IconName, React.ReactNode> = {
       <path d="M10.5 18.5h3" />
     </>
   ),
-  search: (
-    <>
-      <circle cx="11" cy="11" r="6.5" />
-      <path d="m16 16 4.5 4.5" />
-    </>
-  ),
   plus: <path d="M12 5v14M5 12h14" />,
-  minus: <path d="M5 12h14" />,
 }
 
 interface IconProps extends React.SVGProps<SVGSVGElement> {

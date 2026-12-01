@@ -1,4 +1,41 @@
-# artist-webdesign
-# artist-webdesign
-# artist-webdesign
-# artist-webdesign
+# Artist Webdesign
+
+Website von Artist Webdesign: Webdesign für Artists und kleine Unternehmen.
+Live unter https://www.artist-webdesign.de.
+
+## Entwickeln
+
+```bash
+npm install
+npm run dev
+```
+
+Vor jedem Push:
+
+```bash
+npm run lint
+npm run typecheck
+npm run build
+```
+
+## Umgebungsvariablen
+
+Das Kontaktformular und der Fragebogen schicken Mails über SMTP. Die Werte
+liegen in Vercel, lokal in `.env.local` (nie einchecken).
+
+| Variable | Zweck |
+| --- | --- |
+| `SMTP_HOST` | Mailserver |
+| `SMTP_PORT` | Port, Standard 587. Bei 465 wird direkt verschlüsselt verbunden |
+| `SMTP_USER` | Anmeldename |
+| `SMTP_PASS` | Passwort bzw. App-Passwort |
+| `SMTP_FROM` | Absenderadresse, sonst `SMTP_USER` |
+| `NEXT_PUBLIC_SITE_URL` | Optional. Andere Domain für Canonical, Sitemap und robots.txt |
+
+## Wo was steht
+
+- `lib/site.ts`: Name, Anschrift, Kontakt, Domain. Eine Änderung hier reicht für Impressum, Datenschutz, Footer und Suchmaschinen.
+- `lib/packages.ts`: Pakete und Preise.
+- `lib/projects.ts`: Referenzprojekte.
+- `lib/seo.ts`: Seitentitel, Beschreibungen und strukturierte Daten.
+- `app/llms.txt/route.ts`: Kurzfassung der Seite für KI-Assistenten.

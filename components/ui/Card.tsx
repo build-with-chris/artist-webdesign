@@ -1,9 +1,5 @@
 interface CardProps {
   children: React.ReactNode
-  /** Hebt die Karte hervor, etwa das empfohlene Paket. */
-  featured?: boolean
-  /** Reagiert auf Hover. Nur setzen, wenn die Karte anklickbar ist. */
-  interactive?: boolean
   className?: string
 }
 
@@ -12,22 +8,10 @@ interface CardProps {
  * Dauerschatten. Rand und Fuellung sagen "eigenes Objekt", mehr braucht
  * es nicht, sonst wirkt jede Seite wie ein Kachelbrett.
  */
-export default function Card({
-  children,
-  featured = false,
-  interactive = false,
-  className = '',
-}: CardProps) {
+export default function Card({ children, className = '' }: CardProps) {
   return (
     <div
-      className={[
-        'relative overflow-hidden rounded-lg border p-7 sm:p-8',
-        featured
-          ? 'border-brand/40 bg-brand-wash'
-          : 'border-line-subtle bg-surface-raised',
-        interactive ? 'transition-colors duration-200 ease-out hover:border-line-strong' : '',
-        className,
-      ].join(' ')}
+      className={`relative overflow-hidden rounded-lg border border-line-subtle bg-surface-raised p-7 sm:p-8 ${className}`}
     >
       {children}
     </div>

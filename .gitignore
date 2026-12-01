@@ -8,3 +8,8 @@ node_modules
 bilder-originale
 
 .DS_Store
+
+# Lokale Werkzeug-Reste
+.npm-cache
+*.tsbuildinfo
+.vercel

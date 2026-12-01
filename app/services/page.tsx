@@ -201,7 +201,6 @@ export default function ServicesPage() {
           {t.features.map((feature) => (
             <Card
               key={feature.title}
-              interactive
               className="sm:row-span-4 sm:grid sm:grid-rows-subgrid"
             >
               <CardIcon>
