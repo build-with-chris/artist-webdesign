@@ -30,6 +30,8 @@ export function GET() {
     ),
     `- Design-Entwurf: ${draftOffer.price.de}. Wird bei Buchung eines Pakets voll angerechnet. Keine Verpflichtung zur Zusammenarbeit.`,
     '',
+    site.vatNote.de,
+    '',
     '## Seiten',
     '',
     `- [Leistungen und Preise](${u('/services')}): Pakete, Design-Entwurf und was in jedem Projekt steckt`,

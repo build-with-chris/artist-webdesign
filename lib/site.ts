@@ -23,6 +23,15 @@ export const site = {
   country: 'DE',
   /** Letzte inhaltliche Aenderung. Landet in der Sitemap als lastmod. */
   updated: '2026-12-01',
+  /**
+   * Kleinunternehmer nach § 19 UStG: Es wird keine Umsatzsteuer berechnet,
+   * die Preise sind Endpreise. Steht bei den Preisen, im Impressum, in den
+   * FAQ und in der llms.txt.
+   */
+  vatNote: {
+    de: 'Alle Preise sind Endpreise. Als Kleinunternehmer nach § 19 UStG berechne ich keine Umsatzsteuer.',
+    en: 'All prices are final prices. As a small business under § 19 of the German VAT Act (UStG), I do not charge VAT.',
+  },
 } as const
 
 export const routes = [

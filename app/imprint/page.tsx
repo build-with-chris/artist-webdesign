@@ -9,7 +9,8 @@ import { site } from '@/lib/site'
  *
  * Grundlage ist seit Mai 2024 § 5 DDG, das alte TMG gilt nicht mehr.
  * Eine Umsatzsteuer-Identifikationsnummer muss hier stehen, sobald es eine
- * gibt. Die Steuernummer ist keine Pflichtangabe.
+ * gibt. Die Steuernummer ist keine Pflichtangabe. Als Kleinunternehmer nach
+ * § 19 UStG wird keine Umsatzsteuer berechnet.
  */
 export default function ImprintPage() {
   const { language } = useLanguage()
@@ -26,6 +27,10 @@ export default function ImprintPage() {
           body: `Telefon: ${site.phoneDisplay}\nE-Mail: ${site.email}`,
         },
         {
+          title: 'Umsatzsteuer',
+          body: 'Kleinunternehmer nach § 19 UStG. Es wird keine Umsatzsteuer berechnet und ausgewiesen.',
+        },
+        {
           title: 'Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV',
           body: `${site.owner}, Anschrift wie oben`,
         },
@@ -38,6 +43,10 @@ export default function ImprintPage() {
         {
           title: 'Contact',
           body: `Phone: ${site.phoneDisplay}\nEmail: ${site.email}`,
+        },
+        {
+          title: 'VAT',
+          body: 'Small business under § 19 UStG (German VAT Act). No VAT is charged or shown.',
         },
         {
           title: 'Responsible for content according to § 18 (2) MStV',
