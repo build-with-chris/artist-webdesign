@@ -6,6 +6,10 @@ import PageHeader from '@/components/ui/PageHeader'
 import { Section, SectionHeader } from '@/components/ui/Section'
 import { ButtonLink } from '@/components/ui/Button'
 import Icon, { type IconName } from '@/components/ui/Icon'
+import { site } from '@/lib/site'
+
+/** Nur die Domain, wie in der Adresszeile. */
+const artistDomain = site.artistSite.de.replace(/^https?:\/\//, '').replace(/\/$/, '')
 
 export default function AboutPage() {
   const { language } = useLanguage()
@@ -17,6 +21,22 @@ export default function AboutPage() {
       lead: 'Ich baue Websites, weil ich weiß, wie es sich anfühlt, sich vor Publikum zu behaupten. Deine Seite ist deine Bühne.',
       cta: 'Projekt starten',
       contact: 'Direkt schreiben',
+
+      stageEyebrow: 'Auf der Bühne',
+      stageTitle: 'Ich stehe selbst im Rad',
+      stageText: [
+        'Ich bin Cyr Wheel Artist und Akrobat. Angefangen habe ich beim Turnen und beim Parkour, heute drehe ich mich im Rad.',
+        'Ich trete regelmäßig im Pepe Dome im Münchner Ostpark auf und bin außerdem auf Messen, in Stadthallen und bei privaten Feiern unterwegs. Im Pepe Dome bin ich im Vorstand und gebe jede Woche einen Kurs.',
+        'Wie ich mich selbst als Artist zeige, siehst du auf meiner eigenen Seite.',
+      ],
+      stageCardTitle: 'Chris · Cyr Wheel Artist',
+      stageCardItems: [
+        'Acts für Shows, Galas und Events',
+        'Showreel und Galerie',
+        'Kurse und Workshops im Pepe Dome',
+      ],
+      stageCta: 'Artistenseite ansehen',
+      stageUrl: site.artistSite.de,
 
       codeEyebrow: 'Warum ich code',
       codeTitle: 'Aus einem Gedanken wird etwas Klickbares',
@@ -62,6 +82,22 @@ export default function AboutPage() {
       lead: 'I build websites because I know how it feels to hold an audience. Your site is your stage.',
       cta: 'Start a project',
       contact: 'Write to me',
+
+      stageEyebrow: 'On stage',
+      stageTitle: 'I perform in the wheel myself',
+      stageText: [
+        'I am a Cyr Wheel artist and acrobat. I started out in gymnastics and parkour, today I spin in the wheel.',
+        'I perform regularly at the Pepe Dome in Munich’s Ostpark and also at trade fairs, civic halls and private parties. At the Pepe Dome I sit on the board and teach a weekly class.',
+        'You can see how I present myself as an artist on my own site.',
+      ],
+      stageCardTitle: 'Chris · Cyr Wheel Artist',
+      stageCardItems: [
+        'Acts for shows, galas and events',
+        'Showreel and gallery',
+        'Classes and workshops at the Pepe Dome',
+      ],
+      stageCta: 'Visit the artist site',
+      stageUrl: site.artistSite.en,
 
       codeEyebrow: 'Why I code',
       codeTitle: 'A thought turns into something you can click',
@@ -116,8 +152,66 @@ export default function AboutPage() {
         </div>
       </PageHeader>
 
+      {/* Auf der Buehne: die eigene Artistenseite. Steht ganz oben, weil
+          Titel und Einleitung schon von der Buehne sprechen. */}
+      <Section id="buehne">
+        <div className="grid items-center gap-12 md:grid-cols-2 md:gap-16">
+          <div>
+            <SectionHeader eyebrow={t.stageEyebrow} title={t.stageTitle} />
+            <div className="mt-6 space-y-4 text-ink-secondary">
+              {t.stageText.map((paragraph) => (
+                <p key={paragraph} className="leading-relaxed">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          </div>
+
+          <a
+            href={t.stageUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex flex-col overflow-hidden rounded-lg border border-line-subtle bg-surface-raised shadow-raised transition-all duration-300 ease-out hover:-translate-y-1 hover:border-line-strong hover:shadow-lifted"
+          >
+            {/* Fensterleiste wie bei den Projektkarten */}
+            <div className="flex items-center gap-2 border-b border-line-subtle bg-surface-sunk px-4 py-3">
+              <span aria-hidden className="flex gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-line-strong" />
+                <span className="h-2 w-2 rounded-full bg-line-strong" />
+                <span className="h-2 w-2 rounded-full bg-line-strong" />
+              </span>
+              <span className="ml-1 truncate rounded-full bg-surface-base px-2.5 py-0.5 text-xs text-ink-muted">
+                {artistDomain}
+              </span>
+            </div>
+
+            <div className="flex flex-1 flex-col p-7 md:p-9">
+              <h3 className="font-display text-display-sm text-ink transition-colors group-hover:text-brand">
+                {t.stageCardTitle}
+              </h3>
+              <ul className="mt-6 space-y-3">
+                {t.stageCardItems.map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-ink-secondary">
+                    <Icon name="check" size={20} className="mt-0.5 shrink-0 text-brand" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <span className="mt-8 inline-flex items-center gap-1.5 font-semibold text-brand">
+                {t.stageCta}
+                <Icon
+                  name="arrow-up-right"
+                  size={18}
+                  className="transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </span>
+            </div>
+          </a>
+        </div>
+      </Section>
+
       {/* Warum ich code */}
-      <Section>
+      <Section tone="sunk">
         <div className="grid items-center gap-12 md:grid-cols-2 md:gap-16">
           <div className="order-2 overflow-hidden rounded-lg border border-line-subtle md:order-1">
             <Image
@@ -144,7 +238,7 @@ export default function AboutPage() {
       </Section>
 
       {/* Warum mit mir arbeiten */}
-      <Section tone="sunk">
+      <Section>
         <SectionHeader eyebrow={t.whyEyebrow} title={t.whyTitle} align="center" />
         <div className="mt-14 grid gap-5 md:grid-cols-3">
           {t.points.map((point) => (
@@ -163,7 +257,7 @@ export default function AboutPage() {
       </Section>
 
       {/* Der private Teil */}
-      <Section>
+      <Section tone="sunk">
         <div className="grid items-center gap-12 md:grid-cols-2 md:gap-16">
           <div className="overflow-hidden rounded-lg border border-line-subtle">
             <Image

@@ -162,6 +162,9 @@ export function siteGraph() {
         worksFor: { '@id': ids.business },
         url: `${site.url}/about`,
         image: `${site.url}/professional.webp`,
+        // Dieselbe Person als Cyr Wheel Artist. Damit koennen Suchmaschinen
+        // beide Seiten einer Person zuordnen.
+        sameAs: [site.artistSite.de],
       },
       {
         '@type': 'WebSite',

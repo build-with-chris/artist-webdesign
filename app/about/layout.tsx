@@ -7,7 +7,7 @@ const path = '/about'
 export const metadata: Metadata = pageMetadata({
   title: 'Über mich: Christoph Hermann',
   description:
-    'Ich bin Chris, Artist und Webentwickler aus Finsing bei München. Warum ich zuerst zuhöre und was das für deine Website bedeutet.',
+    'Ich bin Chris, Cyr Wheel Artist und Webentwickler aus Finsing bei München. Warum ich zuerst zuhöre und was das für deine Website bedeutet.',
   path,
 })
 

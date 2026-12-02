@@ -21,8 +21,16 @@ export const site = {
   city: 'Finsing',
   region: 'Bayern',
   country: 'DE',
+  /**
+   * Eigene Seite als Cyr Wheel Artist. Verlinkt auf der Ueber-mich-Seite
+   * und in den strukturierten Daten als sameAs der Person.
+   */
+  artistSite: {
+    de: 'https://cyrchris.space/',
+    en: 'https://cyrchris.space/en/',
+  },
   /** Letzte inhaltliche Aenderung. Landet in der Sitemap als lastmod. */
-  updated: '2026-12-01',
+  updated: '2026-12-02',
   /**
    * Kleinunternehmer nach § 19 UStG: Es wird keine Umsatzsteuer berechnet,
    * die Preise sind Endpreise. Steht bei den Preisen, im Impressum, in den
