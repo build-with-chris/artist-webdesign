@@ -37,6 +37,8 @@ export default function AboutPage() {
       ],
       stageCta: 'Artistenseite ansehen',
       stageUrl: site.artistSite.de,
+      stageAlt:
+        'Chris im gestreiften Hemd waagerecht in der Luft, mit beiden Händen am Cyr Wheel, darunter Bühnennebel vor schwarzem Hintergrund',
 
       codeEyebrow: 'Warum ich code',
       codeTitle: 'Aus einem Gedanken wird etwas Klickbares',
@@ -98,6 +100,8 @@ export default function AboutPage() {
       ],
       stageCta: 'Visit the artist site',
       stageUrl: site.artistSite.en,
+      stageAlt:
+        'Chris in a striped shirt stretched out horizontally in the air, holding the Cyr Wheel with both hands, stage fog below against a black background',
 
       codeEyebrow: 'Why I code',
       codeTitle: 'A thought turns into something you can click',
@@ -185,7 +189,19 @@ export default function AboutPage() {
               </span>
             </div>
 
-            <div className="flex flex-1 flex-col p-7 md:p-9">
+            {/* Buehnenfoto aus der Galerie von cyrchris.space */}
+            <div className="overflow-hidden">
+              <Image
+                src="/cyr-wheel-nebel.webp"
+                alt={t.stageAlt}
+                width={1200}
+                height={800}
+                sizes="(min-width: 768px) 45vw, 100vw"
+                className="h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              />
+            </div>
+
+            <div className="flex flex-1 flex-col p-7 md:p-8">
               <h3 className="font-display text-display-sm text-ink transition-colors group-hover:text-brand">
                 {t.stageCardTitle}
               </h3>
