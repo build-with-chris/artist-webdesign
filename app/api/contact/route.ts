@@ -19,6 +19,10 @@ export const runtime = 'nodejs'
  * - Absender ist immer das eigene Konto, die Adresse des Besuchers steht
  *   nur im Reply-To
  * - Fehlerdetails bleiben im Server-Log und gehen nicht an den Browser
+ *
+ * Mit jeder Anfrage kommt auch die Herkunft an (siehe lib/attribution.ts).
+ * Sie steht am Ende der Mail, damit sich Anfragen einer Anzeige oder einem
+ * Link zuordnen lassen, ohne dass die Seite einen Tracker braucht.
  */
 
 const MAX_BODY_BYTES = 20_000
@@ -35,6 +39,16 @@ const AUDIENCES = ['artists', 'businesses', 'eventmanagers', 'fans', 'public', '
 const FREQUENCIES = ['rarely', 'occasional', 'regular', 'frequent'] as const
 const TIMELINES = ['asap', 'month', 'quarter', 'flexible'] as const
 const BUDGETS = ['basic', 'advanced', 'custom'] as const
+
+const AD_PLATFORMS = ['google', 'meta', 'microsoft'] as const
+const AD_LABELS: Record<(typeof AD_PLATFORMS)[number], string> = {
+  google: 'Google Ads',
+  meta: 'Meta (Instagram oder Facebook)',
+  microsoft: 'Microsoft Advertising',
+}
+
+const HOST_PATTERN = /^[a-z0-9.-]{1,120}$/i
+const PATH_PATTERN = /^\/[\w\-./~%]{0,119}$/
 
 const EMAIL_PATTERN = /^[^\s@<>()",;:\\]+@[^\s@<>()",;:\\]+\.[^\s@<>()",;:\\]{2,}$/
 
@@ -94,6 +108,46 @@ function pickMany<T extends string>(value: unknown, allowed: readonly T[]): T[] 
   return Array.from(new Set(value.map((v) => pick(v, allowed)).filter(Boolean))) as T[]
 }
 
+/**
+ * Herkunft als Textblock fuer die Mail. Die Werte kommen aus der
+ * Adresszeile des Besuchers und sind damit frei waehlbar: jedes Feld wird
+ * einzeilig gemacht und gekuerzt, Rechnername und Pfad muessen ins Muster
+ * passen. Fehlt alles, steht das ausdruecklich da, sonst saehe eine
+ * Anfrage ohne Herkunft aus wie ein Fehler.
+ */
+function attributionBlock(value: unknown): string {
+  const input =
+    value && typeof value === 'object' && !Array.isArray(value)
+      ? (value as Record<string, unknown>)
+      : {}
+
+  const ad = pick(input.ad, AD_PLATFORMS)
+  const referrer = line(input.referrer, 120)
+  const landing = line(input.landing, 120)
+
+  const rows = [
+    ['Quelle', line(input.source, 120)],
+    ['Medium', line(input.medium, 120)],
+    ['Kampagne', line(input.campaign, 120)],
+    ['Anzeige', line(input.content, 120)],
+    ['Suchbegriff', line(input.term, 120)],
+    ['Klick auf Anzeige bei', ad ? AD_LABELS[ad] : ''],
+    ['Verweis von', HOST_PATTERN.test(referrer) ? referrer : ''],
+  ].filter(([, v]) => v)
+
+  const known = rows.length > 0
+  const entry = PATH_PATTERN.test(landing) ? landing : ''
+  if (entry) rows.push(['Einstieg über', entry])
+
+  return [
+    '=== Herkunft ===',
+    ...(known
+      ? []
+      : ['Nicht bekannt (direkt aufgerufen, Seite neu geladen oder Link ohne Angaben)']),
+    ...rows.map(([label, v]) => `${label}: ${v}`),
+  ].join('\n')
+}
+
 function json(body: { success: boolean }, status = 200) {
   return NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
 }
@@ -145,6 +199,7 @@ export async function POST(request: NextRequest) {
   if (!name || !EMAIL_PATTERN.test(email)) return json({ success: false }, 400)
 
   const isGeneral = data.contactType === 'general'
+  const origin = attributionBlock(data.attribution)
   let subject: string
   let body: string
 
@@ -158,6 +213,8 @@ export async function POST(request: NextRequest) {
       '',
       '=== Nachricht ===',
       message,
+      '',
+      origin,
       '',
       '---',
       'Gesendet über das Kontaktformular',
@@ -184,6 +241,8 @@ export async function POST(request: NextRequest) {
       field('Paket', pick(data.budget, BUDGETS)),
       field('Was macht dich besonders?', text(data.usp, 2000)),
       field('Beispielseiten', text(data.exampleSites, 1000)),
+      origin,
+      '',
       '---',
       'Gesendet über den Fragebogen',
     ].join('\n')

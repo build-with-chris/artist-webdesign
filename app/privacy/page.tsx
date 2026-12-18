@@ -28,7 +28,7 @@ export default function PrivacyPage() {
         },
         {
           title: '4. Kontaktformular und Fragebogen',
-          body: 'Schickst du mir eine Nachricht über das Kontaktformular oder füllst du den Fragebogen aus, verarbeite ich die Angaben, die du dort machst: Name, E-Mail-Adresse und deine Nachricht beziehungsweise deine Antworten. Ich nutze sie nur, um deine Anfrage zu beantworten und ein mögliches Projekt mit dir zu planen. Ich gebe sie nicht weiter.\n\nDie Angaben gehen als E-Mail an mein Postfach bei Google (Gmail). Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Google kann Daten auch in den USA verarbeiten. Die Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert.\n\nRechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO, wenn es um einen möglichen Auftrag geht, sonst Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse ist, Anfragen beantworten zu können.\n\nIch lösche die Angaben, sobald deine Anfrage erledigt ist. Wird daraus ein Auftrag, bewahre ich die Unterlagen so lange auf, wie es die steuer- und handelsrechtlichen Fristen verlangen.',
+          body: 'Schickst du mir eine Nachricht über das Kontaktformular oder füllst du den Fragebogen aus, verarbeite ich die Angaben, die du dort machst: Name, E-Mail-Adresse und deine Nachricht beziehungsweise deine Antworten. Ich nutze sie nur, um deine Anfrage zu beantworten und ein mögliches Projekt mit dir zu planen. Ich gebe sie nicht weiter.\n\nMit der Anfrage kommt bei mir auch an, wie du auf die Seite gefunden hast: Kampagnenangaben aus dem Link (utm-Parameter), ob du über eine Anzeige bei Google, Meta oder Microsoft gekommen bist, der Name der Website, von der du kamst, und die erste Seite, die du hier aufgerufen hast. Diese Angaben stehen nur im Arbeitsspeicher deines Browsers. Auf deinem Gerät wird dafür nichts gespeichert, und ohne Anfrage wird nichts davon übertragen.\n\nDie Angaben gehen als E-Mail an mein Postfach bei Google (Gmail). Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Google kann Daten auch in den USA verarbeiten. Die Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert.\n\nRechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO, wenn es um einen möglichen Auftrag geht, sonst Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse ist, Anfragen beantworten zu können. Für die Angaben zur Herkunft gilt Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse ist zu wissen, über welche Wege Anfragen zu mir finden.\n\nIch lösche die Angaben, sobald deine Anfrage erledigt ist. Wird daraus ein Auftrag, bewahre ich die Unterlagen so lange auf, wie es die steuer- und handelsrechtlichen Fristen verlangen.',
         },
         {
           title: '5. E-Mail, Telefon und WhatsApp',
@@ -39,8 +39,8 @@ export default function PrivacyPage() {
           body: 'Alle Schriften liegen auf dem Server dieser Website. Beim Aufruf entsteht keine Verbindung zu Google Fonts oder anderen Schriftanbietern.\n\nWechselst du die Sprache, merkt sich dein Browser diese Wahl im lokalen Speicher (localStorage). Dabei wird nichts an mich übertragen. Das ist für die Funktion nötig, die du ausdrücklich nutzt (§ 25 Abs. 2 Nr. 2 TDDDG).',
         },
         {
-          title: '7. Keine Analyse und keine Werbung',
-          body: 'Ich setze keine Analyse- oder Trackingwerkzeuge wie Google Analytics ein und gebe keine Daten zu Werbezwecken weiter.',
+          title: '7. Keine Analysewerkzeuge und keine Werbe-Tracker',
+          body: 'Ich setze keine Analyse- oder Trackingwerkzeuge wie Google Analytics ein, binde keine Zählpixel von Werbeplattformen ein und gebe keine Daten zu Werbezwecken weiter. Woher eine Anfrage kommt, erfahre ich nur aus der Anfrage selbst (Abschnitt 4).',
         },
         {
           title: '8. Links zu anderen Websites',
@@ -72,7 +72,7 @@ export default function PrivacyPage() {
         },
         {
           title: '4. Contact form and questionnaire',
-          body: 'If you send me a message through the contact form or fill out the questionnaire, I process the details you enter there: name, email address and your message or answers. I only use them to reply to your request and to plan a possible project with you. I do not pass them on.\n\nThe details reach my mailbox at Google (Gmail) by email. The provider is Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Google may also process data in the USA. Google LLC is certified under the EU-US Data Privacy Framework.\n\nLegal basis: Art. 6 (1) (b) GDPR where a possible order is concerned, otherwise Art. 6 (1) (f) GDPR. My legitimate interest is being able to answer requests.\n\nI delete the details once your request is settled. If it leads to an order, I keep the records for as long as tax and commercial law requires.',
+          body: 'If you send me a message through the contact form or fill out the questionnaire, I process the details you enter there: name, email address and your message or answers. I only use them to reply to your request and to plan a possible project with you. I do not pass them on.\n\nYour request also tells me how you found the site: campaign details from the link (utm parameters), whether you came through an ad on Google, Meta or Microsoft, the name of the website you came from, and the first page you opened here. These details only exist in your browser\'s working memory. Nothing is stored on your device for this, and nothing is sent unless you submit a request.\n\nThe details reach my mailbox at Google (Gmail) by email. The provider is Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Google may also process data in the USA. Google LLC is certified under the EU-US Data Privacy Framework.\n\nLegal basis: Art. 6 (1) (b) GDPR where a possible order is concerned, otherwise Art. 6 (1) (f) GDPR. My legitimate interest is being able to answer requests. For the details about where you came from, Art. 6 (1) (f) GDPR applies. My legitimate interest is knowing which paths lead to requests.\n\nI delete the details once your request is settled. If it leads to an order, I keep the records for as long as tax and commercial law requires.',
         },
         {
           title: '5. Email, phone and WhatsApp',
@@ -83,8 +83,8 @@ export default function PrivacyPage() {
           body: 'All fonts are served from this website\'s own server. Opening the site does not connect you to Google Fonts or any other font provider.\n\nIf you switch the language, your browser stores that choice in local storage. Nothing is sent to me. This is necessary for a function you actively use (§ 25 (2) no. 2 TDDDG).',
         },
         {
-          title: '7. No analytics, no advertising',
-          body: 'I do not use analytics or tracking tools such as Google Analytics and I do not pass on data for advertising.',
+          title: '7. No analytics tools, no ad trackers',
+          body: 'I do not use analytics or tracking tools such as Google Analytics, I do not embed tracking pixels from ad platforms, and I do not pass on data for advertising. I only learn where a request came from through the request itself (section 4).',
         },
         {
           title: '8. Links to other websites',

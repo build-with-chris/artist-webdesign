@@ -10,6 +10,7 @@ import { TextField, TextAreaField } from '@/components/ui/Field'
 import Icon from '@/components/ui/Icon'
 import { site } from '@/lib/site'
 import { registerTools, textResult } from '@/lib/webmcp'
+import { getAttribution } from '@/lib/attribution'
 
 type Errors = Partial<Record<'name' | 'email' | 'message', string>>
 
@@ -180,6 +181,7 @@ export default function ContactPage() {
           contactType: 'general',
           website: formData.website,
           elapsedMs: Date.now() - shownAt.current,
+          attribution: getAttribution(),
         }),
       })
 

@@ -6,6 +6,7 @@ import { Button } from './ui/Button'
 import { TextField, TextAreaField, SelectField, ChoiceTile } from './ui/Field'
 import Icon, { type IconName } from './ui/Icon'
 import { previewFontClass } from '@/lib/fonts'
+import { getAttribution } from '@/lib/attribution'
 
 interface ProjectFormProps {
   language: 'de' | 'en'
@@ -377,6 +378,7 @@ export default function ProjectForm({ language }: ProjectFormProps) {
           ...formData,
           budget,
           elapsedMs: msSince(shownAt.current),
+          attribution: getAttribution(),
         }),
       })
 

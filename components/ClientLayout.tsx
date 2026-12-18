@@ -1,10 +1,11 @@
 'use client'
 
-import { ReactNode } from 'react'
+import { ReactNode, useEffect } from 'react'
 import Navigation from './Navigation'
 import Footer from './Footer'
 import { LanguageProvider, useLanguage } from './LanguageProvider'
 import AgentTools from './AgentTools'
+import { captureAttribution } from '@/lib/attribution'
 
 function LayoutContent({ children }: { children: ReactNode }) {
   const { language, toggleLanguage } = useLanguage()
@@ -22,6 +23,12 @@ function LayoutContent({ children }: { children: ReactNode }) {
 }
 
 export default function ClientLayout({ children }: { children: ReactNode }) {
+  // Dieses Layout bleibt beim Seitenwechsel stehen. Der Effekt laeuft also
+  // genau einmal pro Besuch, auf der Seite, auf der jemand angekommen ist.
+  useEffect(() => {
+    captureAttribution()
+  }, [])
+
   return (
     <LanguageProvider>
       <AgentTools />
