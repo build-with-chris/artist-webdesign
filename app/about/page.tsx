@@ -5,11 +5,16 @@ import { useLanguage } from '@/components/LanguageProvider'
 import PageHeader from '@/components/ui/PageHeader'
 import { Section, SectionHeader } from '@/components/ui/Section'
 import { ButtonLink } from '@/components/ui/Button'
-import Icon, { type IconName } from '@/components/ui/Icon'
+import Icon from '@/components/ui/Icon'
+import Ring from '@/components/ui/Ring'
+import { projects } from '@/lib/projects'
 import { site } from '@/lib/site'
 
 /** Nur die Domain, wie in der Adresszeile. */
 const artistDomain = site.artistSite.de.replace(/^https?:\/\//, '').replace(/\/$/, '')
+
+/** Hausfarbe der Artistenseite, dieselbe wie in der Projektliste. */
+const artistAccent = projects.find((p) => p.url === site.artistSite.de)?.accent
 
 export default function AboutPage() {
   const { language } = useLanguage()
@@ -35,7 +40,6 @@ export default function AboutPage() {
         'Showreel und Galerie',
         'Kurse und Workshops im Pepe Dome',
       ],
-      stageCta: 'Artistenseite ansehen',
       stageUrl: site.artistSite.de,
       stageAlt:
         'Chris im gestreiften Hemd waagerecht in der Luft, mit beiden Händen am Cyr Wheel, darunter Bühnennebel vor schwarzem Hintergrund',
@@ -53,17 +57,14 @@ export default function AboutPage() {
       whyTitle: 'Warum mit mir arbeiten',
       points: [
         {
-          icon: 'star' as IconName,
           title: 'Ich kenne die Bühne',
           text: 'Als Artist weiß ich, was zählt: ein Auftritt, der hängen bleibt. Deine Website ist deine digitale Bühne, ich sorge dafür, dass sie wirkt.',
         },
         {
-          icon: 'chat' as IconName,
           title: 'Kurze Wege',
           text: 'WhatsApp, Mail oder Anruf, ganz wie du magst. Ich antworte schnell und unkompliziert. Keine Warteschleifen, keine Agentur dazwischen.',
         },
         {
-          icon: 'palette' as IconName,
           title: 'Design zuerst',
           text: 'Deine Seite soll nicht nur funktionieren, sondern gut aussehen. Auf dem Telefon genauso wie auf dem großen Bildschirm.',
         },
@@ -98,7 +99,6 @@ export default function AboutPage() {
         'Showreel and gallery',
         'Classes and workshops at the Pepe Dome',
       ],
-      stageCta: 'Visit the artist site',
       stageUrl: site.artistSite.en,
       stageAlt:
         'Chris in a striped shirt stretched out horizontally in the air, holding the Cyr Wheel with both hands, stage fog below against a black background',
@@ -116,17 +116,14 @@ export default function AboutPage() {
       whyTitle: 'Why work with me',
       points: [
         {
-          icon: 'star' as IconName,
           title: 'I know the stage',
           text: 'As an artist I know what counts: a performance that sticks. Your website is your digital stage and I make sure it lands.',
         },
         {
-          icon: 'chat' as IconName,
           title: 'Short paths',
           text: 'WhatsApp, email or a call, whatever suits you. I answer quickly and plainly. No queues, no agency in between.',
         },
         {
-          icon: 'palette' as IconName,
           title: 'Design first',
           text: 'Your site should not only work but look good. On the phone just as much as on a large screen.',
         },
@@ -175,49 +172,42 @@ export default function AboutPage() {
             href={t.stageUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex flex-col overflow-hidden rounded-lg border border-line-subtle bg-surface-raised shadow-raised transition-all duration-300 ease-out hover:-translate-y-1 hover:border-line-strong hover:shadow-lifted"
+            className="project-card group block"
+            style={{ '--accent': artistAccent } as React.CSSProperties}
           >
-            {/* Fensterleiste wie bei den Projektkarten */}
-            <div className="flex items-center gap-2 border-b border-line-subtle bg-surface-sunk px-4 py-3">
-              <span aria-hidden className="flex gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-line-strong" />
-                <span className="h-2 w-2 rounded-full bg-line-strong" />
-                <span className="h-2 w-2 rounded-full bg-line-strong" />
-              </span>
-              <span className="ml-1 truncate rounded-full bg-surface-base px-2.5 py-0.5 text-xs text-ink-muted">
-                {artistDomain}
-              </span>
+            {/* Buehnenfoto aus der Galerie von cyrchris.space. Frei
+                gestellt wie die Projekte, mit dem Gelb der Artistenseite
+                als Strich beim Hover. */}
+            <div className="project-shot">
+              <div className="overflow-hidden rounded-md border border-line-strong">
+                <Image
+                  src="/cyr-wheel-nebel.webp"
+                  alt={t.stageAlt}
+                  width={1200}
+                  height={800}
+                  sizes="(min-width: 768px) 45vw, 100vw"
+                  className="h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                />
+              </div>
             </div>
 
-            {/* Buehnenfoto aus der Galerie von cyrchris.space */}
-            <div className="overflow-hidden">
-              <Image
-                src="/cyr-wheel-nebel.webp"
-                alt={t.stageAlt}
-                width={1200}
-                height={800}
-                sizes="(min-width: 768px) 45vw, 100vw"
-                className="h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-              />
-            </div>
-
-            <div className="flex flex-1 flex-col p-7 md:p-8">
-              <h3 className="font-display text-display-sm text-ink transition-colors group-hover:text-brand">
+            <div className="mt-6">
+              <h3 className="font-display text-display-sm font-normal text-ink">
                 {t.stageCardTitle}
               </h3>
-              <ul className="mt-6 space-y-3">
+              <ul className="mt-5 space-y-2.5 text-ink-secondary">
                 {t.stageCardItems.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-ink-secondary">
-                    <Icon name="check" size={20} className="mt-0.5 shrink-0 text-brand" />
+                  <li key={item} className="flex items-start gap-3 leading-snug">
+                    <Ring />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
-              <span className="mt-8 inline-flex items-center gap-1.5 font-semibold text-brand">
-                {t.stageCta}
+              <span className="mt-6 inline-flex items-center gap-1.5 border-b border-line-strong pb-0.5 text-sm font-medium text-ink transition-colors duration-300 group-hover:border-brand group-hover:text-brand">
+                {artistDomain}
                 <Icon
                   name="arrow-up-right"
-                  size={18}
+                  size={15}
                   className="transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 />
               </span>
@@ -255,21 +245,15 @@ export default function AboutPage() {
 
       {/* Warum mit mir arbeiten */}
       <Section>
-        <SectionHeader eyebrow={t.whyEyebrow} title={t.whyTitle} align="center" />
-        <div className="mt-14 grid gap-5 md:grid-cols-3">
+        <SectionHeader eyebrow={t.whyEyebrow} title={t.whyTitle} />
+        <ul className="mt-14 grid gap-x-10 gap-y-10 md:grid-cols-3">
           {t.points.map((point) => (
-            <div
-              key={point.title}
-              className="rounded-lg border border-line-subtle bg-surface-raised p-7"
-            >
-              <span className="mb-6 inline-flex h-11 w-11 items-center justify-center rounded-md bg-brand-wash text-brand">
-                <Icon name={point.icon} size={22} />
-              </span>
-              <h3 className="text-lg font-semibold tracking-tight">{point.title}</h3>
+            <li key={point.title} className="border-t border-line-strong pt-6">
+              <h3 className="font-display text-display-sm font-normal">{point.title}</h3>
               <p className="mt-3 leading-relaxed text-ink-secondary">{point.text}</p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </Section>
 
       {/* Der private Teil */}

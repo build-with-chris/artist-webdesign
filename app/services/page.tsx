@@ -3,10 +3,9 @@
 import { useLanguage } from '@/components/LanguageProvider'
 import PageHeader from '@/components/ui/PageHeader'
 import { Eyebrow, Section, SectionHeader } from '@/components/ui/Section'
-import Card, { CardIcon } from '@/components/ui/Card'
 import PricingCards from '@/components/PricingCards'
 import { ButtonLink } from '@/components/ui/Button'
-import Icon, { type IconName } from '@/components/ui/Icon'
+import Ring from '@/components/ui/Ring'
 
 export default function ServicesPage() {
   const { language } = useLanguage()
@@ -38,37 +37,31 @@ export default function ServicesPage() {
       featuresTitle: 'Was in jedem Projekt steckt',
       features: [
         {
-          icon: 'palette' as IconName,
           title: 'Individuelles Design',
           text: 'Deine Website wird von Grund auf für dich entwickelt. Kein Template, keine Kompromisse.',
           points: ['Design, das zu dir passt', 'Optimiert für deine Zielgruppe', 'Flexibel erweiterbar'],
         },
         {
-          icon: 'bolt' as IconName,
           title: 'Schnelle Umsetzung',
           text: 'Du brauchst deine Website schnell? Ich liefere in ein bis drei Wochen, ohne an der Qualität zu sparen.',
           points: ['Klare Timeline von Anfang an', 'Regelmäßige Updates während der Entwicklung', 'Pünktlicher Launch'],
         },
         {
-          icon: 'wrench' as IconName,
           title: 'Pflege und Betreuung',
           text: 'Nach dem Launch kannst du entspannen. Änderungen setze ich innerhalb von 24 Stunden um, Urlaubszeiten kündige ich vorher an.',
           points: ['Änderungen innerhalb von 24 Stunden', 'Technische Wartung und Updates', 'Hosting und SSL-Zertifikat inklusive'],
         },
         {
-          icon: 'gauge' as IconName,
           title: 'Technik, die trägt',
           text: 'Gebaut mit React und Next.js. Schnelle Ladezeiten, saubere Struktur, keine Plugin-Abhängigkeiten.',
           points: ['Kurze Ladezeiten', 'Für Suchmaschinen aufbereitet', 'Sicher ohne Plugin-Wildwuchs'],
         },
         {
-          icon: 'phone-mobile' as IconName,
           title: 'Zuerst fürs Handy',
           text: 'Die meisten Besucher kommen vom Telefon. Deshalb entsteht das Layout dort zuerst und wächst dann nach oben.',
           points: ['Bedienbar mit einer Hand', 'Bilder in passender Größe', 'Getestet auf echten Geräten'],
         },
         {
-          icon: 'shield' as IconName,
           title: 'Rechtliches mitgedacht',
           text: 'Impressum, Datenschutz und Formulare mit Spamschutz gehören dazu. Die Inhalte stimmen wir gemeinsam ab.',
           points: ['Impressum und Datenschutz eingebunden', 'Formulare mit Spamschutz', 'SSL-Verschlüsselung'],
@@ -101,37 +94,31 @@ export default function ServicesPage() {
       featuresTitle: 'What every project includes',
       features: [
         {
-          icon: 'palette' as IconName,
           title: 'Custom design',
           text: 'Your website is built from scratch for you. No template, no compromises.',
           points: ['Design that fits you', 'Optimised for your audience', 'Room to grow'],
         },
         {
-          icon: 'bolt' as IconName,
           title: 'Fast delivery',
           text: 'Need your website quickly? I deliver in one to three weeks without cutting quality.',
           points: ['Clear timeline from the start', 'Regular updates during development', 'On-time launch'],
         },
         {
-          icon: 'wrench' as IconName,
           title: 'Maintenance and support',
           text: 'After launch you can relax. I make changes within 24 hours and announce holidays in advance.',
           points: ['Changes within 24 hours', 'Technical maintenance and updates', 'Hosting and SSL certificate included'],
         },
         {
-          icon: 'gauge' as IconName,
           title: 'Technology that holds up',
           text: 'Built with React and Next.js. Fast loading, clean structure, no plugin dependencies.',
           points: ['Short loading times', 'Prepared for search engines', 'Safe without plugin sprawl'],
         },
         {
-          icon: 'phone-mobile' as IconName,
           title: 'Mobile first',
           text: 'Most visitors arrive on a phone. So the layout starts there and grows upwards from it.',
           points: ['Usable with one hand', 'Images at the right size', 'Tested on real devices'],
         },
         {
-          icon: 'shield' as IconName,
           title: 'Legal basics covered',
           text: 'Imprint, privacy policy and forms with spam protection are part of it. We agree on the content together.',
           points: ['Imprint and privacy policy included', 'Forms with spam protection', 'SSL encryption'],
@@ -179,10 +166,10 @@ export default function ServicesPage() {
               </ButtonLink>
             </div>
 
-            <ul className="space-y-3 rounded-lg border border-line-subtle bg-surface-raised p-7">
+            <ul className="divide-y divide-line-strong border-y border-line-strong">
               {t.draftPoints.map((point) => (
-                <li key={point} className="flex items-start gap-2.5 text-ink-secondary">
-                  <Icon name="check" size={16} className="mt-0.5 shrink-0 text-brand" />
+                <li key={point} className="flex items-start gap-3 py-4 text-ink-secondary">
+                  <Ring />
                   {point}
                 </li>
               ))}
@@ -194,28 +181,24 @@ export default function ServicesPage() {
       {/* Alle Leistungsbausteine */}
       <Section>
         <SectionHeader eyebrow={t.featuresEyebrow} title={t.featuresTitle} />
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 sm:grid-rows-[auto_auto_1fr_auto] lg:grid-cols-3">
+        {/* Sechs Bausteine als zweispaltige Liste mit Linien statt als
+            sechs gleiche Icon-Karten. */}
+        <ul className="mt-14 grid gap-x-14 border-b border-line-strong md:grid-cols-2">
           {t.features.map((feature) => (
-            <Card
-              key={feature.title}
-              className="sm:row-span-4 sm:grid sm:grid-rows-subgrid"
-            >
-              <CardIcon>
-                <Icon name={feature.icon} size={22} />
-              </CardIcon>
-              <h3 className="text-lg font-semibold tracking-tight">{feature.title}</h3>
-              <p className="mt-3 leading-relaxed text-ink-secondary">{feature.text}</p>
-              <ul className="mt-6 space-y-2.5 border-t border-line-subtle pt-6">
+            <li key={feature.title} className="border-t border-line-strong py-9">
+              <h3 className="font-display text-display-sm font-normal">{feature.title}</h3>
+              <p className="mt-3 max-w-md leading-relaxed text-ink-secondary">{feature.text}</p>
+              <ul className="mt-5 space-y-2 text-[0.92rem] text-ink-secondary">
                 {feature.points.map((point) => (
-                  <li key={point} className="flex items-start gap-2.5 text-ink-secondary">
-                    <Icon name="check" size={16} className="mt-0.5 shrink-0 text-brand" />
+                  <li key={point} className="flex items-start gap-2.5 leading-snug">
+                    <Ring />
                     {point}
                   </li>
                 ))}
               </ul>
-            </Card>
+            </li>
           ))}
-        </div>
+        </ul>
       </Section>
     </>
   )

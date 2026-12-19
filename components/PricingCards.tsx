@@ -1,6 +1,6 @@
 'use client'
 
-import Icon from './ui/Icon'
+import Ring from './ui/Ring'
 import { ButtonLink } from './ui/Button'
 import { packages } from '@/lib/packages'
 import { site } from '@/lib/site'
@@ -26,25 +26,29 @@ export default function PricingCards({ language, variant = 'full' }: PricingCard
             className={[
               'relative flex flex-col rounded-lg border p-7 sm:p-8',
               pkg.featured
-                ? 'border-brand/40 bg-gradient-to-b from-brand/[0.1] to-surface-raised shadow-lifted'
-                : 'border-line-subtle bg-surface-raised',
+                ? 'border-brand bg-surface-raised shadow-lifted'
+                : 'border-line-strong bg-surface-raised',
             ].join(' ')}
           >
-            {pkg.featured && (
-              <span className="absolute -top-3 left-7 rounded-full bg-brand px-3 py-1 text-[0.7rem] font-bold uppercase tracking-wide text-on-brand">
-                {label.popular}
-              </span>
-            )}
-            {pkg.addon && (
-              <span className="absolute -top-3 left-7 rounded-full border border-line-strong bg-surface-sunk px-3 py-1 text-[0.7rem] font-bold uppercase tracking-wide text-ink-secondary">
-                {label.addon}
-              </span>
+            {/* Die Zeile ueber dem Namen: kursiv wie die Abschnittskoepfe
+                statt als Etikett am Kartenrand. Karten ohne Zeile halten
+                den Platz frei, solange sie nebeneinander stehen. */}
+            {pkg.featured || pkg.addon ? (
+              <p
+                className={`mb-1 font-display text-base italic leading-6 ${
+                  pkg.featured ? 'text-brand' : 'text-ink-muted'
+                }`}
+              >
+                {pkg.featured ? label.popular : label.addon}
+              </p>
+            ) : (
+              <span aria-hidden className="mb-1 hidden h-6 md:block" />
             )}
 
-            <h3 className="text-lg font-semibold tracking-tight">{pkg.name}</h3>
+            <h3 className="font-display text-display-sm font-normal">{pkg.name}</h3>
 
             <p className="mt-4 flex items-baseline gap-2">
-              <span className="text-4xl font-semibold tracking-tight">{pkg.price[language]}</span>
+              <span className="font-display text-[2.9rem] leading-none">{pkg.price[language]}</span>
               {pkg.cadence && (
                 <span className="text-sm text-ink-muted">{pkg.cadence[language]}</span>
               )}
@@ -61,13 +65,9 @@ export default function PricingCards({ language, variant = 'full' }: PricingCard
               {pkg.features.map((feature) => (
                 <li
                   key={feature.de}
-                  className="flex items-start gap-2.5 leading-relaxed text-ink-secondary"
+                  className="flex items-start gap-2.5 leading-snug text-ink-secondary"
                 >
-                  <Icon
-                    name="check"
-                    size={16}
-                    className={`mt-0.5 shrink-0 ${pkg.featured ? 'text-brand' : 'text-brand/70'}`}
-                  />
+                  <Ring className={pkg.featured ? '' : 'opacity-70'} />
                   {feature[language]}
                 </li>
               ))}

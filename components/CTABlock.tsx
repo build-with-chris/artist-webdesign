@@ -1,7 +1,6 @@
 'use client'
 
 import { ButtonLink } from './ui/Button'
-import Icon from './ui/Icon'
 import { Eyebrow } from './ui/Section'
 
 interface CTABlockProps {
@@ -49,10 +48,7 @@ export default function CTABlock({ language }: CTABlockProps) {
             </ButtonLink>
           </div>
 
-          <p className="mt-6 flex items-center justify-center gap-2 text-sm text-ink-muted">
-            <Icon name="check" size={16} className="text-brand" />
-            {t.note}
-          </p>
+          <p className="mt-6 text-sm text-ink-muted">{t.note}</p>
         </div>
       </div>
     </section>

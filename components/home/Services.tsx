@@ -2,6 +2,7 @@
 
 import { Section, SectionHeader } from '../ui/Section'
 import { ButtonLink } from '../ui/Button'
+import Ring from '../ui/Ring'
 
 export default function Services({ language }: { language: 'de' | 'en' }) {
   const t = {
@@ -58,8 +59,7 @@ export default function Services({ language }: { language: 'de' | 'en' }) {
       <SectionHeader eyebrow={t.eyebrow} title={t.title} lead={t.lead} />
 
       {/* Drei Zeilen statt drei Karten. Die Ziffer zaehlt mit, weil die
-          Ueberschrift drei Dinge ankuendigt. Die kleinen Ringe vor den
-          Stichpunkten sind das Rad, mit dem ich auf der Buehne stehe. */}
+          Ueberschrift drei Dinge ankuendigt. */}
       <ol className="mt-14 border-t border-line-strong">
         {t.items.map((item, idx) => (
           <li
@@ -79,10 +79,7 @@ export default function Services({ language }: { language: 'de' | 'en' }) {
             <ul className="space-y-2 text-[0.92rem] text-ink-secondary md:col-span-3">
               {item.points.map((point) => (
                 <li key={point} className="flex items-start gap-2.5 leading-snug">
-                  <span
-                    aria-hidden
-                    className="mt-[0.4em] h-[0.5rem] w-[0.5rem] shrink-0 rounded-full border-[1.5px] border-brand"
-                  />
+                  <Ring />
                   {point}
                 </li>
               ))}

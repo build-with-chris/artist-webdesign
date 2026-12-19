@@ -1,7 +1,7 @@
 'use client'
 
 import { ButtonLink } from '../ui/Button'
-import Icon from '../ui/Icon'
+import Ring from '../ui/Ring'
 import { Eyebrow } from '../ui/Section'
 
 /**
@@ -52,8 +52,8 @@ export default function DraftOffer({ language }: { language: 'de' | 'en' }) {
 
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {t.points.map((point) => (
-                <li key={point} className="flex items-start gap-2.5 text-ink-secondary">
-                  <Icon name="check" size={16} className="mt-0.5 shrink-0 text-brand" />
+                <li key={point} className="flex items-start gap-2.5 leading-snug text-ink-secondary">
+                  <Ring />
                   {point}
                 </li>
               ))}
@@ -67,7 +67,7 @@ export default function DraftOffer({ language }: { language: 'de' | 'en' }) {
           {/* Preisschild als ruhiger Blickfang */}
           <div className="relative rounded-xl border border-brand/30 bg-surface-raised p-10 text-center">
             <p className="font-display text-7xl italic leading-none text-brand">{t.price}</p>
-            <p className="mt-4 text-sm uppercase tracking-[0.16em] text-ink-muted">
+            <p className="mt-4 font-display text-lg italic text-ink-secondary">
               {t.priceNote}
             </p>
             <div className="mt-8 border-t border-line-subtle pt-8">
