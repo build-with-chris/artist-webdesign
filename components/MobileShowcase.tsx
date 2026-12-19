@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import { Eyebrow } from './ui/Section'
 import { projects } from '@/lib/projects'
 
 /**
@@ -28,42 +29,61 @@ export default function MobileShowcase({ language }: { language: 'de' | 'en' }) 
     <section className="grain relative overflow-hidden border-t border-line-subtle bg-surface-sunk py-20 md:py-28">
       <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8">
         <div className="max-w-3xl">
-          <p className="mb-4 flex items-center gap-2.5 text-eyebrow font-semibold uppercase text-brand">
-            <span aria-hidden className="h-px w-6 bg-brand/50" />
-            {t.eyebrow}
-          </p>
+          <Eyebrow>{t.eyebrow}</Eyebrow>
           <h2 className="font-display text-display-md font-normal">{t.title}</h2>
           <p className="mt-5 max-w-prose text-lead text-ink-secondary">{t.lead}</p>
         </div>
+      </div>
 
-        {/* Auf schmalen Schirmen seitlich scrollbar, damit die Geraete
-            nicht auf Briefmarkengroesse schrumpfen. */}
-        <ul className="-mx-5 mt-14 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-5">
-          {projects.map((project) => (
-            <li key={project.name} className="w-[13rem] shrink-0 snap-start sm:w-auto">
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block"
-              >
-                <div className="relative aspect-[39/89] overflow-hidden rounded-[1.6rem] border-[6px] border-ink/80 bg-ink shadow-lifted transition-transform duration-300 ease-out group-hover:-translate-y-1">
-                  <Image
-                    src={project.mobileImage}
-                    alt={`${project.name} ${language === 'de' ? 'auf dem Handy' : 'on mobile'}`}
-                    fill
-                    sizes="(min-width: 1024px) 18vw, (min-width: 640px) 30vw, 13rem"
-                    className="object-cover object-top"
-                  />
-                </div>
-                <p className="mt-3.5 text-center text-sm font-medium text-ink-secondary transition-colors group-hover:text-brand">
-                  {project.name}
-                </p>
-              </a>
-            </li>
-          ))}
-        </ul>
+      {/* Acht Geraete passen in keine Zeile. Mit Maus laufen sie als Band
+          durch und halten beim Hover an, auf dem Handy wischt man selbst
+          (siehe .phone-band in globals.css). */}
+      <div className="marquee phone-band mt-14">
+        <div className="marquee-track">
+          <PhoneList language={language} />
+          <PhoneList language={language} duplicate />
+        </div>
       </div>
     </section>
+  )
+}
+
+function PhoneList({
+  language,
+  duplicate = false,
+}: {
+  language: 'de' | 'en'
+  duplicate?: boolean
+}) {
+  return (
+    <ul
+      aria-hidden={duplicate || undefined}
+      className={`marquee-group ${duplicate ? 'marquee-duplicate' : ''}`}
+    >
+      {projects.map((project) => (
+        <li key={project.name} className="w-[13rem] shrink-0 snap-start">
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={duplicate ? -1 : undefined}
+            className="group block"
+          >
+            <div className="relative aspect-[39/89] overflow-hidden rounded-[1.6rem] border-[6px] border-ink/80 bg-ink shadow-lifted transition-transform duration-300 ease-out group-hover:-translate-y-1">
+              <Image
+                src={project.mobileImage}
+                alt={`${project.name} ${language === 'de' ? 'auf dem Handy' : 'on mobile'}`}
+                fill
+                sizes="13rem"
+                className="object-cover object-top"
+              />
+            </div>
+            <p className="mt-3.5 text-center text-sm font-medium text-ink-secondary transition-colors group-hover:text-brand">
+              {project.name}
+            </p>
+          </a>
+        </li>
+      ))}
+    </ul>
   )
 }

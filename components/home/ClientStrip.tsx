@@ -1,52 +1,101 @@
 'use client'
 
 import Image from 'next/image'
-import { projects } from '@/lib/projects'
+import { projects, type Project } from '@/lib/projects'
 
 /**
- * Vertrauensleiste direkt unter dem Hero.
+ * Laufband direkt unter dem Hero: alle Seiten, die schon online sind.
  *
- * Die Logos kommen in unterschiedlichen Farben, teils hell auf dunkel,
- * teils dunkel auf hell. brightness(0) legt sie ueber den Alphakanal auf
- * einen Ton, damit die Reihe ruhig bleibt und keines herausschreit. Fuer
- * No Roots Truck liegt kein Logo vor, dort steht der Name gesetzt.
+ * In Ruhe stehen die Logos entsaettigt nebeneinander, damit die Reihe
+ * ruhig bleibt. Beim Hover haelt das Band an, das Logo bekommt seine
+ * eigenen Farben zurueck und ein Strich in der Hausfarbe der Kundenseite
+ * zieht sich darunter auf. Jeder Eintrag fuehrt auf die echte Website.
+ *
+ * Unter jedem Logo steht, wer der Kunde ist. Drei der Seiten gehoeren zur
+ * Pepe-Familie und tragen fast dasselbe Zeichen, ohne diese Zeile sind
+ * Kuppel, Agentur und Kollektiv nicht auseinanderzuhalten.
+ *
+ * Das Band ist reines CSS (siehe .marquee in globals.css). Die Liste steht
+ * zweimal im Markup, die zweite Fassung ist nur Fuellung fuer den Umlauf
+ * und fuer Screenreader und Tastatur ausgeblendet.
  */
 export default function ClientStrip({ language }: { language: 'de' | 'en' }) {
   const label = language === 'de' ? 'Bereits online für' : 'Already live for'
 
   return (
     <section className="border-b border-line-subtle bg-surface">
-      <div className="mx-auto w-full max-w-6xl px-5 py-10 sm:px-8 md:py-12">
-        <div className="flex flex-col gap-7 md:flex-row md:items-center md:gap-12">
-          <p className="shrink-0 text-eyebrow font-semibold uppercase text-ink-muted">
-            {label}
-          </p>
+      <div className="mx-auto w-full max-w-6xl py-9 md:flex md:items-center md:gap-10 md:px-8 md:py-10">
+        <p className="mb-6 shrink-0 px-5 font-display text-lg italic text-ink-secondary sm:px-8 md:mb-0 md:px-0">
+          {label}
+        </p>
 
-          <ul className="flex flex-wrap items-center gap-x-10 gap-y-6 sm:gap-x-14">
-            {projects.map((project) => (
-              <li key={project.name} className="flex items-center">
-                {project.logo ? (
-                  <Image
-                    src={project.logo}
-                    alt={project.name}
-                    width={project.logoWidth}
-                    height={project.logoHeight}
-                    className="w-auto opacity-55 transition-opacity duration-200 hover:opacity-90"
-                    style={{
-                      filter: 'brightness(0)',
-                      height: `${project.logoDisplayHeight}px`,
-                    }}
-                  />
-                ) : (
-                  <span className="font-display text-xl italic text-ink-muted">
-                    {project.name}
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
+        <div className="marquee min-w-0 flex-1">
+          <div className="marquee-track">
+            <StripList language={language} />
+            <StripList language={language} duplicate />
+          </div>
         </div>
       </div>
     </section>
+  )
+}
+
+function StripList({
+  language,
+  duplicate = false,
+}: {
+  language: 'de' | 'en'
+  duplicate?: boolean
+}) {
+  return (
+    <ul
+      aria-hidden={duplicate || undefined}
+      className={`marquee-group ${duplicate ? 'marquee-duplicate' : ''}`}
+    >
+      {projects.map((project) => (
+        <li key={project.name}>
+          <StripItem project={project} language={language} hidden={duplicate} />
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function StripItem({
+  project,
+  language,
+  hidden,
+}: {
+  project: Project
+  language: 'de' | 'en'
+  hidden: boolean
+}) {
+  return (
+    <a
+      href={project.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      tabIndex={hidden ? -1 : undefined}
+      className="strip-item group"
+      style={{ '--accent': project.accent } as React.CSSProperties}
+    >
+      <span className="flex h-14 items-center">
+        {project.logo ? (
+          <Image
+            src={project.logo}
+            alt={project.name}
+            width={project.logoWidth}
+            height={project.logoHeight}
+            className="strip-logo w-auto"
+            style={{ height: `${project.logoDisplayHeight}px` }}
+          />
+        ) : (
+          <span className="strip-logo whitespace-nowrap font-display text-[1.55rem] italic leading-none text-ink">
+            {project.name}
+          </span>
+        )}
+      </span>
+      <span className="strip-kind">{project.kind[language]}</span>
+    </a>
   )
 }

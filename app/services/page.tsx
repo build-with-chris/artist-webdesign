@@ -2,7 +2,7 @@
 
 import { useLanguage } from '@/components/LanguageProvider'
 import PageHeader from '@/components/ui/PageHeader'
-import { Section, SectionHeader } from '@/components/ui/Section'
+import { Eyebrow, Section, SectionHeader } from '@/components/ui/Section'
 import Card, { CardIcon } from '@/components/ui/Card'
 import PricingCards from '@/components/PricingCards'
 import { ButtonLink } from '@/components/ui/Button'
@@ -171,10 +171,7 @@ export default function ServicesPage() {
         <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8">
           <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-center">
             <div>
-              <p className="mb-4 flex items-center gap-2.5 text-eyebrow font-semibold uppercase text-brand">
-                <span aria-hidden className="h-px w-6 bg-brand/60" />
-                {t.draftEyebrow}
-              </p>
+              <Eyebrow>{t.draftEyebrow}</Eyebrow>
               <h2 className="font-display text-display-md font-normal">{t.draftTitle}</h2>
               <p className="mt-5 max-w-prose text-lead text-ink-secondary">{t.draftText}</p>
               <ButtonLink href="/start-project" size="lg" arrow className="mt-8">

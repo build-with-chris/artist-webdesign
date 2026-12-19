@@ -15,14 +15,14 @@ export default function PortfolioPage() {
     de: {
       eyebrow: 'Projekte',
       title: 'Websites, die ich gebaut habe',
-      lead: 'Für Artists, eine Event-Location, ein Fotostudio und ein mobiles Showcase-Konzept. Alle Links führen auf die echten Seiten.',
+      lead: 'Für Artists, eine Artistenagentur, eine Event-Location, einen Verein und eine Fotografin. Alle Links führen auf die echten Seiten.',
       cta: 'Eigenes Projekt starten',
       count: (n: number) => `${n} veröffentlichte Projekte`,
     },
     en: {
       eyebrow: 'Work',
       title: 'Websites I have built',
-      lead: 'For artists, an event location, a photo studio and a mobile showcase concept. Every link leads to the real site.',
+      lead: 'For artists, an artist agency, an event venue, an association and a photographer. Every link leads to the real site.',
       cta: 'Start your own project',
       count: (n: number) => `${n} published projects`,
     },
@@ -40,13 +40,18 @@ export default function PortfolioPage() {
       </PageHeader>
 
       <Section>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Zwei Spalten, die rechte um ein Stueck nach unten versetzt. So
+            liest sich die Seite als Folge von Arbeiten und nicht als
+            Kachelwand. Der Versatz ist ein translate, deshalb haelt das
+            Polster unten den Platz frei. */}
+        <div className="grid gap-x-10 gap-y-16 sm:grid-cols-2 md:gap-x-14 md:gap-y-20 md:pb-24">
           {projects.map((project, idx) => (
             <ProjectCard
               key={project.name}
               project={project}
               language={language}
-              priority={idx < 3}
+              priority={idx < 2}
+              className={idx % 2 === 1 ? 'md:translate-y-24' : ''}
             />
           ))}
         </div>

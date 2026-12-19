@@ -2,6 +2,7 @@
 
 import { ButtonLink } from '../ui/Button'
 import Icon from '../ui/Icon'
+import { Eyebrow } from '../ui/Section'
 
 /**
  * Das Angebot, das die Website von anderen unterscheidet: ein bezahlter,
@@ -45,10 +46,7 @@ export default function DraftOffer({ language }: { language: 'de' | 'en' }) {
       <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-[1.35fr_1fr]">
           <div>
-            <p className="mb-4 flex items-center gap-2.5 text-eyebrow font-semibold uppercase text-brand">
-              <span aria-hidden className="h-px w-6 bg-brand/60" />
-              {t.eyebrow}
-            </p>
+            <Eyebrow>{t.eyebrow}</Eyebrow>
             <h2 className="font-display text-display-md font-normal">{t.title}</h2>
             <p className="mt-5 max-w-prose text-lead text-ink-secondary">{t.text}</p>
 

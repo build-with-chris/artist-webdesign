@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import { ButtonLink } from '../ui/Button'
+import { Eyebrow } from '../ui/Section'
 
 /**
  * Kurzvorstellung mit Gesicht. Wer eine Website in Auftrag gibt, will
@@ -47,10 +48,7 @@ export default function AboutTeaser({ language }: { language: 'de' | 'en' }) {
           </div>
 
           <div>
-            <p className="mb-4 flex items-center gap-2.5 text-eyebrow font-semibold uppercase text-brand">
-              <span aria-hidden className="h-px w-6 bg-brand/60" />
-              {t.eyebrow}
-            </p>
+            <Eyebrow>{t.eyebrow}</Eyebrow>
             <h2 className="font-display text-display-md font-normal">{t.title}</h2>
             <div className="mt-6 space-y-4 text-ink-secondary">
               {t.text.map((paragraph) => (

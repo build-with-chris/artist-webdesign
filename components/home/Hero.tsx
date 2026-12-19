@@ -1,7 +1,6 @@
 'use client'
 
 import { ButtonLink } from '../ui/Button'
-import Icon from '../ui/Icon'
 
 /**
  * Der Hero traegt auf jeder Bildschirmbreite dieselbe Ueberschrift.
@@ -27,9 +26,9 @@ export default function Hero({ language }: { language: 'de' | 'en' }) {
       primary: 'Projekt starten',
       secondary: 'Projekte ansehen',
       proof: [
-        { icon: 'gauge' as const, label: 'Schnelle Ladezeiten statt Plugin-Ballast' },
-        { icon: 'phone-mobile' as const, label: 'Für das Handy gebaut, nicht angepasst' },
-        { icon: 'chat' as const, label: 'Ein Ansprechpartner, keine Agentur' },
+        'Schnelle Ladezeiten statt Plugin-Ballast',
+        'Für das Handy gebaut, nicht angepasst',
+        'Ein Ansprechpartner, keine Agentur',
       ],
     },
     en: {
@@ -41,9 +40,9 @@ export default function Hero({ language }: { language: 'de' | 'en' }) {
       primary: 'Start a project',
       secondary: 'See the work',
       proof: [
-        { icon: 'gauge' as const, label: 'Fast loading instead of plugin ballast' },
-        { icon: 'phone-mobile' as const, label: 'Built for mobile, not retrofitted' },
-        { icon: 'chat' as const, label: 'One contact, no agency layers' },
+        'Fast loading instead of plugin ballast',
+        'Built for mobile, not retrofitted',
+        'One contact, no agency layers',
       ],
     },
   }[language]
@@ -84,8 +83,7 @@ export default function Hero({ language }: { language: 'de' | 'en' }) {
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <div className="max-w-3xl animate-fade-up">
           <h1 className="font-display text-display-xl font-normal">
-            <span className="mb-7 flex w-fit items-center gap-2.5 rounded-full border border-line-strong px-3.5 py-1.5 font-sans text-xs font-medium not-italic leading-normal tracking-normal text-ink-secondary backdrop-blur-sm">
-              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" />
+            <span className="mb-6 block font-sans text-[0.95rem] font-medium not-italic leading-normal tracking-normal text-ink-secondary">
               {t.kicker}
             </span>
             {t.title1}{' '}
@@ -109,12 +107,15 @@ export default function Hero({ language }: { language: 'de' | 'en' }) {
             </ButtonLink>
           </div>
 
-          {/* Drei knappe Argumente statt einer reinen Technikzeile */}
-          <ul className="mt-12 grid gap-3 sm:grid-cols-3 sm:gap-5">
-            {t.proof.map((item) => (
-              <li key={item.label} className="flex items-start gap-2.5">
-                <Icon name={item.icon} size={18} className="mt-0.5 shrink-0 text-brand" />
-                <span className="text-sm leading-snug text-ink-secondary">{item.label}</span>
+          {/* Drei knappe Argumente, jedes unter einer feinen Linie. Ohne
+              Icons: Die Saetze sagen genug, ein Tacho daneben sagt nichts. */}
+          <ul className="mt-12 grid gap-x-8 gap-y-4 sm:grid-cols-3">
+            {t.proof.map((label) => (
+              <li
+                key={label}
+                className="border-t border-line-strong pt-3 text-sm leading-snug text-ink-secondary"
+              >
+                {label}
               </li>
             ))}
           </ul>

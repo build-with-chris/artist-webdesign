@@ -2,6 +2,7 @@
 
 import { ButtonLink } from './ui/Button'
 import Icon from './ui/Icon'
+import { Eyebrow } from './ui/Section'
 
 interface CTABlockProps {
   language: 'de' | 'en'
@@ -35,9 +36,7 @@ export default function CTABlock({ language }: CTABlockProps) {
     <section className="zone-dark grain relative overflow-hidden">
       <div className="relative mx-auto w-full max-w-6xl px-5 py-24 sm:px-8 md:py-32">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="mb-5 text-eyebrow font-semibold uppercase tracking-[0.15em] text-brand">
-            {t.eyebrow}
-          </p>
+          <Eyebrow>{t.eyebrow}</Eyebrow>
           <h2 className="font-display text-display-md font-normal">{t.headline}</h2>
           <p className="mx-auto mt-5 max-w-xl text-lead text-ink-secondary">{t.text}</p>
 

@@ -23,6 +23,28 @@ export function Section({ children, id, tone = 'base', className = '' }: Section
   )
 }
 
+/**
+ * Die kleine Zeile ueber einer Ueberschrift.
+ *
+ * Gesetzt in der Kursiven der Ueberschriftenschrift, in normaler
+ * Schreibweise. Vorher stand hier ein Strich mit gesperrten Versalien,
+ * so wie auf jeder zweiten Vorlage. Die Kursive gehoert zur Schrift der
+ * Seite und liest sich wie eine Randnotiz statt wie ein Etikett.
+ */
+export function Eyebrow({
+  children,
+  className = '',
+}: {
+  children: React.ReactNode
+  className?: string
+}) {
+  return (
+    <p className={`mb-3 font-display text-[1.15rem] italic leading-tight text-brand ${className}`}>
+      {children}
+    </p>
+  )
+}
+
 interface HeaderProps {
   eyebrow?: string
   title: React.ReactNode
@@ -41,16 +63,7 @@ export function SectionHeader({
   const centered = align === 'center'
   return (
     <div className={`${centered ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl'} ${className}`}>
-      {eyebrow && (
-        <p
-          className={`mb-4 flex items-center gap-2.5 text-eyebrow font-semibold uppercase text-brand ${
-            centered ? 'justify-center' : ''
-          }`}
-        >
-          <span aria-hidden className="h-px w-6 bg-brand/50" />
-          {eyebrow}
-        </p>
-      )}
+      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
       <h2 className="font-display text-display-md font-normal text-ink">{title}</h2>
       {lead && (
         <p className={`mt-5 text-lead text-ink-secondary ${centered ? 'mx-auto max-w-2xl' : 'max-w-prose'}`}>

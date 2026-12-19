@@ -1,9 +1,7 @@
 'use client'
 
 import { Section, SectionHeader } from '../ui/Section'
-import Card, { CardIcon } from '../ui/Card'
 import { ButtonLink } from '../ui/Button'
-import Icon, { type IconName } from '../ui/Icon'
 
 export default function Services({ language }: { language: 'de' | 'en' }) {
   const t = {
@@ -14,19 +12,16 @@ export default function Services({ language }: { language: 'de' | 'en' }) {
       link: 'Alle Leistungen und Preise',
       items: [
         {
-          icon: 'palette' as IconName,
           title: 'Design, das zu dir passt',
           text: 'Deine Website wird von Grund auf für dich entworfen. Stil, Farben und Schrift stimmen wir vorher gemeinsam ab.',
           points: ['Eigenes Design statt Template', 'Auf deine Zielgruppe zugeschnitten', 'Später erweiterbar'],
         },
         {
-          icon: 'bolt' as IconName,
           title: 'In ein bis drei Wochen online',
           text: 'Du bekommst von Anfang an eine klare Timeline und siehst Zwischenstände, statt wochenlang zu warten.',
           points: ['Feste Termine ab Tag eins', 'Regelmäßige Zwischenstände', 'Pünktlicher Launch'],
         },
         {
-          icon: 'wrench' as IconName,
           title: 'Betreuung nach dem Launch',
           text: 'Neue Bilder, ein neuer Termin, ein geänderter Text: Du sagst Bescheid, ich setze es um.',
           points: ['Änderungen innerhalb von 24 Stunden', 'Technische Wartung und Updates', 'Hosting und SSL inklusive'],
@@ -40,19 +35,16 @@ export default function Services({ language }: { language: 'de' | 'en' }) {
       link: 'All services and prices',
       items: [
         {
-          icon: 'palette' as IconName,
           title: 'Design that fits you',
           text: 'Your website is designed for you from scratch. We agree on style, colours and type beforehand.',
           points: ['Custom design, no template', 'Tailored to your audience', 'Room to grow later'],
         },
         {
-          icon: 'bolt' as IconName,
           title: 'Online in one to three weeks',
           text: 'You get a clear timeline from the start and see progress instead of waiting for weeks.',
           points: ['Fixed dates from day one', 'Regular progress updates', 'On-time launch'],
         },
         {
-          icon: 'wrench' as IconName,
           title: 'Support after launch',
           text: 'New photos, a new date, a changed text: you let me know and I take care of it.',
           points: ['Changes within 24 hours', 'Technical maintenance and updates', 'Hosting and SSL included'],
@@ -65,28 +57,39 @@ export default function Services({ language }: { language: 'de' | 'en' }) {
     <Section id="leistungen">
       <SectionHeader eyebrow={t.eyebrow} title={t.title} lead={t.lead} />
 
-      <div className="mt-14 grid gap-5 md:grid-cols-3 md:grid-rows-[auto_auto_1fr_auto]">
-        {t.items.map((item) => (
-          <Card
+      {/* Drei Zeilen statt drei Karten. Die Ziffer zaehlt mit, weil die
+          Ueberschrift drei Dinge ankuendigt. Die kleinen Ringe vor den
+          Stichpunkten sind das Rad, mit dem ich auf der Buehne stehe. */}
+      <ol className="mt-14 border-t border-line-strong">
+        {t.items.map((item, idx) => (
+          <li
             key={item.title}
-            className="md:row-span-4 md:grid md:grid-rows-subgrid"
+            className="grid gap-x-10 gap-y-4 border-b border-line-strong py-9 md:grid-cols-12 md:py-11"
           >
-            <CardIcon>
-              <Icon name={item.icon} size={22} />
-            </CardIcon>
-            <h3 className="font-display text-display-sm font-normal">{item.title}</h3>
-            <p className="mt-3 text-ink-secondary">{item.text}</p>
-            <ul className="mt-6 space-y-2.5 border-t border-line-subtle pt-6">
+            <span
+              aria-hidden
+              className="font-display text-[2.6rem] italic leading-none text-brand md:col-span-1"
+            >
+              {idx + 1}
+            </span>
+            <h3 className="font-display text-display-sm font-normal md:col-span-4 md:pr-6">
+              {item.title}
+            </h3>
+            <p className="text-ink-secondary md:col-span-4">{item.text}</p>
+            <ul className="space-y-2 text-[0.92rem] text-ink-secondary md:col-span-3">
               {item.points.map((point) => (
-                <li key={point} className="flex items-start gap-2.5 text-ink-secondary">
-                  <Icon name="check" size={16} className="mt-0.5 shrink-0 text-brand" />
+                <li key={point} className="flex items-start gap-2.5 leading-snug">
+                  <span
+                    aria-hidden
+                    className="mt-[0.4em] h-[0.5rem] w-[0.5rem] shrink-0 rounded-full border-[1.5px] border-brand"
+                  />
                   {point}
                 </li>
               ))}
             </ul>
-          </Card>
+          </li>
         ))}
-      </div>
+      </ol>
 
       <div className="mt-10">
         <ButtonLink href="/services" variant="secondary" size="lg" arrow>

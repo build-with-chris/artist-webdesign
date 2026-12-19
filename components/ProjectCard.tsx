@@ -9,85 +9,86 @@ interface ProjectCardProps {
   language: 'de' | 'en'
   priority?: boolean
   sizes?: string
+  /**
+   * lead legt Bild und Text auf breiten Schirmen nebeneinander und gibt
+   * dem Bild mehr Platz. Gedacht fuer das erste Projekt einer Reihe.
+   */
+  variant?: 'default' | 'lead'
+  className?: string
 }
 
 /** Zeigt nur die Domain, ohne Protokoll und ohne www. */
-function displayDomain(url: string) {
-  return url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '')
+function displayDomain(project: Project) {
+  return (
+    project.domain ??
+    project.url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '')
+  )
 }
 
 /**
- * Karte fuer ein veroeffentlichtes Projekt.
+ * Ein veroeffentlichtes Projekt.
  *
- * Der angedeutete Browserrahmen ordnet den Screenshot ein: Man sieht sofort,
- * dass es eine Website ist, und die Domain steht direkt daneben. Der Zoom
- * beim Hover ist bewusst dezent, vorher waren es 150 Prozent, was den
- * Screenshot unlesbar gemacht hat.
+ * Kein Kasten um Bild und Text: Der Screenshot steht frei auf der Flaeche
+ * und der Text darunter wie eine Bildunterschrift. Vorher sass jedes
+ * Projekt in derselben Karte mit Fensterknoepfen und Technik-Etiketten,
+ * dadurch sahen alle gleich aus, obwohl die Seiten es nicht sind.
+ *
+ * Ueber dem Namen steht, wer der Kunde ist. Beim Hover zieht sich ein
+ * Strich in der Hausfarbe der Kundenseite unter dem Bild auf.
  */
 export default function ProjectCard({
   project,
   language,
   priority = false,
-  sizes = '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw',
+  sizes = '(min-width: 640px) 50vw, 100vw',
+  variant = 'default',
+  className = '',
 }: ProjectCardProps) {
-  const label = language === 'de' ? 'Website ansehen' : 'Visit site'
+  const lead = variant === 'lead'
 
   return (
     <a
       href={project.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex flex-col overflow-hidden rounded-lg border border-line-subtle bg-surface-raised transition-all duration-300 ease-out hover:-translate-y-1 hover:border-line-strong hover:shadow-lifted"
+      className={`project-card group ${
+        lead ? 'grid gap-x-12 gap-y-6 lg:grid-cols-12 lg:items-center' : 'flex flex-col'
+      } ${className}`}
+      style={{ '--accent': project.accent } as React.CSSProperties}
     >
-      <div className="border-b border-line-subtle bg-surface-sunk p-3 pb-0">
-        {/* Fensterleiste */}
-        <div className="mb-3 flex items-center gap-2 px-1">
-          <span aria-hidden className="flex gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-line-strong" />
-            <span className="h-2 w-2 rounded-full bg-line-strong" />
-            <span className="h-2 w-2 rounded-full bg-line-strong" />
-          </span>
-          <span className="ml-1 truncate rounded-full bg-surface-sunk px-2.5 py-0.5 text-[0.68rem] text-ink-muted">
-            {displayDomain(project.url)}
-          </span>
-        </div>
-
-        <div className="relative aspect-[16/9] overflow-hidden rounded-t-sm">
+      <div className={`project-shot ${lead ? 'lg:col-span-7' : ''}`}>
+        <div className="relative aspect-[16/9] overflow-hidden rounded-md border border-line-strong bg-surface-sunk">
           <Image
             src={project.image}
             alt={project.alt[language]}
             fill
-            sizes={sizes}
+            sizes={lead ? '(min-width: 1024px) 58vw, 100vw' : sizes}
             priority={priority}
-            className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]"
           />
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="text-xl font-semibold tracking-tight transition-colors group-hover:text-brand">
+      <div className={lead ? 'lg:col-span-5' : 'mt-6'}>
+        <p className="font-display text-base italic leading-snug text-ink-secondary">
+          {project.kind[language]}
+        </p>
+        <h3
+          className={`mt-1.5 font-display font-normal ${
+            lead ? 'text-display-md' : 'text-display-sm'
+          }`}
+        >
           {project.name}
         </h3>
-        <p className="mt-2.5 flex-1 leading-relaxed text-ink-secondary">
+        <p className={`mt-3 text-ink-secondary ${lead ? 'max-w-md text-lead' : 'max-w-md leading-relaxed'}`}>
           {project.description[language]}
         </p>
 
-        <ul className="mt-5 flex flex-wrap gap-2">
-          {project.tags.map((tag) => (
-            <li
-              key={tag}
-              className="rounded-full border border-line-subtle bg-surface-sunk px-2.5 py-1 text-xs text-ink-muted"
-            >
-              {tag}
-            </li>
-          ))}
-        </ul>
-
-        <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-brand">
-          {label}
+        <span className="mt-5 inline-flex items-center gap-1.5 border-b border-line-strong pb-0.5 text-sm font-medium text-ink transition-colors duration-300 group-hover:border-brand group-hover:text-brand">
+          {displayDomain(project)}
           <Icon
             name="arrow-up-right"
-            size={16}
+            size={15}
             className="transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
           />
         </span>

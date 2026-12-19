@@ -137,4 +137,180 @@
   .zone-dark.grain {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.11'/%3E%3C/svg%3E");
   }
+
+  /* ----------------------------------------------------------------
+     Laufband. Der Inhalt steht zweimal hintereinander, die Spur wandert
+     um genau die Haelfte ihrer Breite und springt dann unsichtbar
+     zurueck. Jede Gruppe traegt ihren Abstand als padding-right mit,
+     sonst stimmt die Haelfte nicht und das Band ruckt am Umlauf.
+
+     overflow: clip statt hidden, weil ein hidden-Kasten heimlich
+     scrollbar bleibt: Ein fokussierter Link schiebt ihn dann zur Seite
+     und reisst eine Luecke ins Band.
+     ---------------------------------------------------------------- */
+  .marquee {
+    overflow: clip;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 3.5rem, #000 calc(100% - 3.5rem), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 3.5rem, #000 calc(100% - 3.5rem), transparent);
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee var(--marquee-duration, 60s) linear infinite;
+  }
+  .marquee-group {
+    display: flex;
+    flex-shrink: 0;
+    align-items: flex-start;
+    gap: var(--marquee-gap, 3.75rem);
+    padding-right: var(--marquee-gap, 3.75rem);
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Wer mit der Tastatur durchgeht oder Bewegung abgestellt hat, bekommt
+     dieselben Eintraege als stehende, umbrechende Reihe. Ein Link, der
+     gerade aus dem Bild gelaufen ist, laesst sich sonst nicht ansteuern. */
+  .marquee:has(:focus-visible) {
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding-block: 0.4rem;
+  }
+  .marquee:has(:focus-visible) .marquee-track {
+    animation: none;
+    width: auto;
+  }
+  .marquee:has(:focus-visible) .marquee-group {
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    row-gap: 1.75rem;
+    padding-inline: 1.25rem;
+  }
+  .marquee:has(:focus-visible) .marquee-duplicate {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .marquee-track {
+      animation: none;
+      width: auto;
+    }
+    .marquee-group {
+      flex-shrink: 1;
+      flex-wrap: wrap;
+      row-gap: 1.75rem;
+      padding-inline: 1.25rem;
+    }
+    .marquee-duplicate {
+      display: none;
+    }
+  }
+
+  /* Ein Eintrag im Logo-Laufband. --accent kommt vom Projekt. */
+  .strip-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-bottom: 0.7rem;
+  }
+  .strip-logo {
+    filter: grayscale(1);
+    opacity: 0.58;
+    transition: filter 0.35s ease, opacity 0.35s ease;
+  }
+  .strip-kind {
+    white-space: nowrap;
+    font-size: 0.72rem;
+    line-height: 1.2;
+    color: rgb(var(--text-muted));
+    transition: color 0.35s ease;
+  }
+  .strip-item::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--accent, rgb(var(--brand)));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .strip-item:hover .strip-logo,
+  .strip-item:focus-visible .strip-logo {
+    filter: none;
+    opacity: 1;
+  }
+  .strip-item:hover .strip-kind,
+  .strip-item:focus-visible .strip-kind {
+    color: rgb(var(--text-primary));
+  }
+  .strip-item:hover::after,
+  .strip-item:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* Projektbild: beim Hover zieht sich ein Strich in der Hausfarbe der
+     Kundenseite unter dem Screenshot auf. */
+  .project-shot {
+    position: relative;
+    padding-bottom: 0.6rem;
+  }
+  .project-shot::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--accent, rgb(var(--brand)));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .project-card:hover .project-shot::after,
+  .project-card:focus-visible .project-shot::after {
+    transform: scaleX(1);
+  }
+
+  /* Die Handy-Ansichten: langsamer, enger gesetzt, mit Luft nach oben
+     fuer den Hover. Ohne Maus steht das Band still und laesst sich
+     wischen, ein laufendes Band kann man mit dem Finger nicht anhalten. */
+  .phone-band {
+    --marquee-duration: 80s;
+    --marquee-gap: 1.75rem;
+    padding-block: 0.5rem 1rem;
+  }
+  @media (hover: none) {
+    .phone-band {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 1.25rem;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .phone-band .marquee-track {
+      animation: none;
+      padding-inline: 1.25rem;
+    }
+    .phone-band .marquee-group {
+      padding-right: 0;
+    }
+    .phone-band .marquee-duplicate {
+      display: none;
+    }
+  }
 }

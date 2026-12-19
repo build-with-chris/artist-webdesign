@@ -7,7 +7,7 @@ const path = '/portfolio'
 export const metadata: Metadata = pageMetadata({
   title: 'Projekte: Websites für Artists und Locations',
   description:
-    'Websites für Artists, eine Event-Location, ein Fotostudio und ein mobiles Showcase-Konzept. Alle Projekte sind online und verlinkt.',
+    'Websites für Artists, eine Artistenagentur, eine Event-Location, einen Verein und eine Fotografin. Alle Projekte sind online und verlinkt.',
   path,
 })
 

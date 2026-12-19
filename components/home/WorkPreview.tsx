@@ -21,7 +21,7 @@ export default function WorkPreview({ language }: { language: 'de' | 'en' }) {
     },
   }[language]
 
-  const featured = projects.filter((project) => project.featured)
+  const [lead, ...rest] = projects.filter((project) => project.featured)
 
   return (
     <Section id="projekte" tone="sunk">
@@ -37,13 +37,21 @@ export default function WorkPreview({ language }: { language: 'de' | 'en' }) {
         </ButtonLink>
       </div>
 
-      <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {featured.map((project) => (
-          <ProjectCard key={project.name} project={project} language={language} />
-        ))}
+      {/* Das erste Projekt bekommt die ganze Breite, die beiden anderen
+          stehen darunter. Drei gleich grosse Kacheln nebeneinander liessen
+          keines davon wichtig aussehen. */}
+      <div className="mt-14 space-y-16 md:space-y-20">
+        {lead && (
+          <ProjectCard project={lead} language={language} variant="lead" />
+        )}
+        <div className="grid gap-x-10 gap-y-14 sm:grid-cols-2">
+          {rest.map((project) => (
+            <ProjectCard key={project.name} project={project} language={language} />
+          ))}
+        </div>
       </div>
 
-      <div className="mt-8 md:hidden">
+      <div className="mt-12 md:hidden">
         <ButtonLink href="/portfolio" variant="secondary" size="lg" arrow className="w-full">
           {t.link}
         </ButtonLink>
