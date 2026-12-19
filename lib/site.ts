@@ -15,6 +15,8 @@ export const site = {
   email: 'chris.hermann9397@gmail.com',
   phone: '+4915904891419',
   phoneDisplay: '+49 159 04891419',
+  /** Oeffnet einen Chat mit dieser Nummer. wa.me will die Nummer ohne Plus. */
+  whatsapp: 'https://wa.me/4915904891419',
   owner: 'Christoph Hermann',
   street: 'Kiebitzweg 12a',
   postalCode: '85464',

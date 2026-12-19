@@ -16,13 +16,16 @@ interface ProjectFormProps {
 const emptyForm = {
   name: '',
   email: '',
+  phone: '',
+  currentSite: '',
   scope: '',
   style: '',
   colors: [] as string[],
   fonts: '',
   goal: [] as string[],
   usp: '',
-  targetAudience: '',
+  notes: '',
+  targetAudience: [] as string[],
   updateFrequency: '',
   exampleSites: '',
   budget: '',
@@ -81,13 +84,15 @@ export default function ProjectForm({ language }: ProjectFormProps) {
   const t = {
     de: {
       title: 'Projekt anfragen',
-      subtitle: 'In etwa fünf Minuten zum ersten Design-Entwurf. Unverbindlich.',
+      subtitle: 'In etwa fünf Minuten zum ersten Entwurf deiner Seite.',
+      intro:
+        'Der Entwurf kostet 40 €. Sie werden erst fällig, wenn er fertig ist und professionellen Ansprüchen genügt, und auf dein Paket angerechnet. Das Absenden des Fragebogens kostet nichts und verpflichtet dich zu nichts.',
       stepOf: (a: number, b: number) => `Schritt ${a} von ${b}`,
       steps: ['Dein Projekt', 'Dein Stil', 'Rahmen'],
       stepHints: [
-        'Wer bist du und was soll die Website leisten?',
-        'Damit ich weiß, wie dein Entwurf aussehen soll.',
-        'Zeitrahmen, Budget und alles, was mir sonst hilft.',
+        'Wer bist du und was soll die Website leisten? Pflicht sind nur die drei Angaben mit Stern.',
+        'Damit ich weiß, wie dein Entwurf aussehen soll. Alles hier ist freiwillig: Lass aus, wozu du keine Meinung hast.',
+        'Zeitrahmen, Paket und alles, was mir sonst hilft. Auch hier ist alles freiwillig.',
       ],
       back: 'Zurück',
       next: 'Weiter',
@@ -95,6 +100,11 @@ export default function ProjectForm({ language }: ProjectFormProps) {
       namePlaceholder: 'Max Mustermann',
       emailLabel: 'E-Mail',
       emailPlaceholder: 'max@beispiel.de',
+      phoneLabel: 'Telefon (freiwillig)',
+      phoneHint: 'Falls du lieber angerufen wirst.',
+      currentSiteLabel: 'Deine jetzige Website oder dein Profil (freiwillig)',
+      currentSitePlaceholder: 'deine-seite.de oder dein Instagram-Name',
+      currentSiteHint: 'Dann sehe ich vorab, was es schon gibt.',
       scopeLabel: 'Was ist dir am wichtigsten?',
       scopeOptions: [
         { value: 'onepager', label: 'Schnell online', desc: 'Eine Seite, schnell und klar' },
@@ -144,17 +154,23 @@ export default function ProjectForm({ language }: ProjectFormProps) {
         { value: 'creative', label: 'Poppins', desc: 'Freundlich und rund' },
         { value: 'tech', label: 'Space Mono', desc: 'Technisch und eigen' },
       ],
-      targetAudienceLabel: 'Wer ist deine Zielgruppe?',
+      targetAudienceLabel: 'Wen soll deine Website ansprechen?',
+      targetAudienceHint: 'Mehrfachauswahl möglich',
       targetAudienceOptions: [
+        { value: 'private', label: 'Brautpaare und Privatleute' },
+        { value: 'locals', label: 'Kundschaft aus der Umgebung' },
+        { value: 'eventmanagers', label: 'Veranstalter und Agenturen' },
+        { value: 'businesses', label: 'Firmen' },
+        { value: 'galleries', label: 'Galerien und Sammler' },
         { value: 'artists', label: 'Künstler und Kreative' },
-        { value: 'businesses', label: 'Unternehmen' },
-        { value: 'eventmanagers', label: 'Event-Manager' },
         { value: 'fans', label: 'Fans und Community' },
         { value: 'public', label: 'Öffentlichkeit' },
         { value: 'other', label: 'Andere' },
       ],
       uspLabel: 'Was macht dich besonders?',
       uspPlaceholder: 'Kurz und in deinen Worten.',
+      notesLabel: 'Was sollte ich sonst wissen? (freiwillig)',
+      notesPlaceholder: 'Zum Beispiel: Die Domain habe ich schon. Oder: Texte und Fotos fehlen noch.',
       updateFrequencyLabel: 'Wie oft willst du Inhalte aktualisieren?',
       updateFrequencyOptions: [
         { value: '', label: 'Bitte auswählen' },
@@ -177,8 +193,9 @@ export default function ProjectForm({ language }: ProjectFormProps) {
         { value: 'advanced', label: 'Advanced', desc: '900 € · Mehrseitig, erweiterte Funktionen' },
         { value: 'custom', label: 'Individuell', desc: 'Lass uns gemeinsam planen' },
       ],
+      budgetHint: 'Zu jedem Paket gehören Hosting und Pflege für 20 € im Monat. Die Domain ist darin enthalten.',
       exampleSitesLabel: 'Beispielseiten',
-      exampleSitesOptional: 'optional',
+      exampleSitesOptional: 'freiwillig',
       exampleSitesPlaceholder: 'Links zu Websites, die dir gefallen',
       submitButton: 'Anfrage senden',
       submitting: 'Wird gesendet',
@@ -195,13 +212,15 @@ export default function ProjectForm({ language }: ProjectFormProps) {
     },
     en: {
       title: 'Request a project',
-      subtitle: 'About five minutes to a first design draft. No obligation.',
+      subtitle: 'About five minutes to a first draft of your site.',
+      intro:
+        'The draft costs €40. It is only due once it is finished and meets professional standards, and it is credited towards your package. Sending the questionnaire costs nothing and commits you to nothing.',
       stepOf: (a: number, b: number) => `Step ${a} of ${b}`,
       steps: ['Your project', 'Your style', 'The frame'],
       stepHints: [
-        'Who are you and what should the website do?',
-        'So I know what your draft should look like.',
-        'Timing, budget and anything else that helps.',
+        'Who are you and what should the website do? Only the three fields with a star are required.',
+        'So I know what your draft should look like. Everything here is optional: skip what you have no opinion on.',
+        'Timing, package and anything else that helps. Everything here is optional too.',
       ],
       back: 'Back',
       next: 'Next',
@@ -209,6 +228,11 @@ export default function ProjectForm({ language }: ProjectFormProps) {
       namePlaceholder: 'John Doe',
       emailLabel: 'Email',
       emailPlaceholder: 'john@example.com',
+      phoneLabel: 'Phone (optional)',
+      phoneHint: 'If you would rather get a call.',
+      currentSiteLabel: 'Your current website or profile (optional)',
+      currentSitePlaceholder: 'your-site.com or your Instagram name',
+      currentSiteHint: 'So I can see what already exists.',
       scopeLabel: 'What matters most to you?',
       scopeOptions: [
         { value: 'onepager', label: 'Get online fast', desc: 'One page, quick and clear' },
@@ -258,17 +282,23 @@ export default function ProjectForm({ language }: ProjectFormProps) {
         { value: 'creative', label: 'Poppins', desc: 'Friendly and round' },
         { value: 'tech', label: 'Space Mono', desc: 'Technical and distinct' },
       ],
-      targetAudienceLabel: 'Who is your audience?',
+      targetAudienceLabel: 'Who should your website speak to?',
+      targetAudienceHint: 'Pick as many as you like',
       targetAudienceOptions: [
+        { value: 'private', label: 'Couples and private clients' },
+        { value: 'locals', label: 'Customers nearby' },
+        { value: 'eventmanagers', label: 'Organisers and agencies' },
+        { value: 'businesses', label: 'Companies' },
+        { value: 'galleries', label: 'Galleries and collectors' },
         { value: 'artists', label: 'Artists and creatives' },
-        { value: 'businesses', label: 'Businesses' },
-        { value: 'eventmanagers', label: 'Event managers' },
         { value: 'fans', label: 'Fans and community' },
         { value: 'public', label: 'General public' },
         { value: 'other', label: 'Other' },
       ],
       uspLabel: 'What makes you special?',
       uspPlaceholder: 'Short and in your own words.',
+      notesLabel: 'Anything else I should know? (optional)',
+      notesPlaceholder: 'For example: I already own the domain. Or: texts and photos are still missing.',
       updateFrequencyLabel: 'How often do you want to update content?',
       updateFrequencyOptions: [
         { value: '', label: 'Please select' },
@@ -291,6 +321,7 @@ export default function ProjectForm({ language }: ProjectFormProps) {
         { value: 'advanced', label: 'Advanced', desc: '€900 · Multi-page, advanced features' },
         { value: 'custom', label: 'Custom', desc: 'Let us plan it together' },
       ],
+      budgetHint: 'Every package comes with hosting and maintenance for €20 a month. The domain is included.',
       exampleSitesLabel: 'Example sites',
       exampleSitesOptional: 'optional',
       exampleSitesPlaceholder: 'Links to websites you like',
@@ -316,7 +347,7 @@ export default function ProjectForm({ language }: ProjectFormProps) {
     if (errors[key]) setErrors((prev) => ({ ...prev, [key]: undefined }))
   }
 
-  const toggleArray = (field: 'colors' | 'goal', value: string) => {
+  const toggleArray = (field: 'colors' | 'goal' | 'targetAudience', value: string) => {
     setFormData((prev) => {
       const current = prev[field]
       return {
@@ -429,6 +460,11 @@ export default function ProjectForm({ language }: ProjectFormProps) {
       <header className="mb-12">
         <h1 className="font-display text-display-lg font-normal">{t.title}</h1>
         <p className="mt-5 max-w-xl text-lead text-ink-secondary">{t.subtitle}</p>
+        {/* Was der Entwurf kostet und wann, bevor jemand etwas eintraegt.
+            Wer ueber "Entwurf fuer 40 Euro anfragen" kommt, sucht genau das. */}
+        <p className="mt-4 max-w-xl border-l-2 border-brand pl-4 text-sm leading-relaxed text-ink-secondary">
+          {t.intro}
+        </p>
       </header>
 
       {/* Fortschritt */}
@@ -499,6 +535,23 @@ export default function ProjectForm({ language }: ProjectFormProps) {
                 autoComplete="email"
                 error={errors.email}
                 required
+              />
+              <TextField
+                label={t.currentSiteLabel}
+                name="currentSite"
+                value={formData.currentSite}
+                onChange={(e) => set('currentSite', e.target.value)}
+                placeholder={t.currentSitePlaceholder}
+                hint={t.currentSiteHint}
+              />
+              <TextField
+                label={t.phoneLabel}
+                name="phone"
+                type="tel"
+                value={formData.phone}
+                onChange={(e) => set('phone', e.target.value)}
+                autoComplete="tel"
+                hint={t.phoneHint}
               />
             </div>
 
@@ -632,18 +685,20 @@ export default function ProjectForm({ language }: ProjectFormProps) {
                   </ChoiceTile>
                 ))}
               </div>
+              <p className="mt-3 text-sm text-ink-muted">{t.budgetHint}</p>
             </fieldset>
 
             <fieldset>
-              <legend className="mb-4 font-display text-xl leading-snug text-ink">
+              <legend className="mb-1 font-display text-xl leading-snug text-ink">
                 {t.targetAudienceLabel}
               </legend>
+              <p className="mb-4 text-sm text-ink-muted">{t.targetAudienceHint}</p>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {t.targetAudienceOptions.map((option) => (
                   <ChoiceTile
                     key={option.value}
-                    selected={formData.targetAudience === option.value}
-                    onClick={() => set('targetAudience', option.value)}
+                    selected={formData.targetAudience.includes(option.value)}
+                    onClick={() => toggleArray('targetAudience', option.value)}
                     className="text-center text-sm font-medium"
                   >
                     {option.label}
@@ -684,6 +739,15 @@ export default function ProjectForm({ language }: ProjectFormProps) {
               value={formData.exampleSites}
               onChange={(e) => set('exampleSites', e.target.value)}
               placeholder={t.exampleSitesPlaceholder}
+            />
+
+            <TextAreaField
+              label={t.notesLabel}
+              name="notes"
+              value={formData.notes}
+              onChange={(e) => set('notes', e.target.value)}
+              placeholder={t.notesPlaceholder}
+              rows={3}
             />
           </>
         )}

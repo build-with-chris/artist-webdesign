@@ -109,6 +109,7 @@ export default function ContactPage() {
       directTitle: 'Direkter Draht',
       directText: 'Lieber telefonieren oder per WhatsApp schreiben? Beides geht.',
       phoneLabel: 'Telefon und WhatsApp',
+      whatsappCta: 'Auf WhatsApp schreiben',
       emailLabelShort: 'E-Mail',
       projectTitle: 'Schon konkret?',
       projectText: 'Wenn du weißt, was du brauchst, spar dir den Umweg: Der Fragebogen fragt alles ab, was ich für einen Entwurf brauche.',
@@ -138,6 +139,7 @@ export default function ContactPage() {
       directTitle: 'Direct line',
       directText: 'Prefer a call or WhatsApp? Both work.',
       phoneLabel: 'Phone and WhatsApp',
+      whatsappCta: 'Message me on WhatsApp',
       emailLabelShort: 'Email',
       projectTitle: 'Already specific?',
       projectText: 'If you know what you need, skip the detour: the questionnaire asks everything I need for a draft.',
@@ -232,6 +234,14 @@ export default function ContactPage() {
                     className="font-display text-display-sm text-ink transition-colors hover:text-brand"
                   >
                     {site.phoneDisplay}
+                  </a>
+                  <a
+                    href={site.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 block w-fit text-sm font-medium text-brand underline underline-offset-4 hover:text-ink"
+                  >
+                    {t.whatsappCta}
                   </a>
                 </dd>
               </div>

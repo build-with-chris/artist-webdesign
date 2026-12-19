@@ -35,7 +35,17 @@ const STYLES = ['minimalist', 'elegant', 'modern', 'playful', 'professional', 'b
 const COLORS = ['monochrome', 'warm', 'cool', 'earth', 'bold', 'pastel'] as const
 const FONTS = ['clean', 'elegant', 'bold', 'minimal', 'creative', 'tech'] as const
 const GOALS = ['bookings', 'portfolio', 'info', 'contact', 'sales', 'events', 'credibility'] as const
-const AUDIENCES = ['artists', 'businesses', 'eventmanagers', 'fans', 'public', 'other'] as const
+const AUDIENCES = [
+  'private',
+  'locals',
+  'eventmanagers',
+  'businesses',
+  'galleries',
+  'artists',
+  'fans',
+  'public',
+  'other',
+] as const
 const FREQUENCIES = ['rarely', 'occasional', 'regular', 'frequent'] as const
 const TIMELINES = ['asap', 'month', 'quarter', 'flexible'] as const
 const BUDGETS = ['basic', 'advanced', 'custom'] as const
@@ -226,21 +236,30 @@ export async function POST(request: NextRequest) {
     const field = (label: string, value: string) =>
       `=== ${label} ===\n${value || 'Nicht angegeben'}\n`
 
+    // Die Zielgruppe war frueher eine Einzelauswahl. Ein einzelner Wert
+    // wird weiter angenommen, falls noch eine alte Fassung der Seite offen ist.
+    const audiences = Array.isArray(data.targetAudience)
+      ? pickMany(data.targetAudience, AUDIENCES)
+      : [pick(data.targetAudience, AUDIENCES)].filter(Boolean)
+
     subject = `Neue Projektanfrage von ${name}`
     body = [
       `Neue Projektanfrage von ${name} (${email})`,
       '',
+      field('Telefon', line(data.phone, 40)),
+      field('Jetzige Website oder Profil', line(data.currentSite, 300)),
       field('Projekt-Umfang', scope),
       field('Stil', pick(data.style, STYLES)),
       field('Farbschema', pickMany(data.colors, COLORS).join(', ')),
       field('Schrift', pick(data.fonts, FONTS)),
       field('Ziele', pickMany(data.goal, GOALS).join(', ')),
-      field('Zielgruppe', pick(data.targetAudience, AUDIENCES)),
+      field('Zielgruppe', audiences.join(', ')),
       field('Update-Häufigkeit', pick(data.updateFrequency, FREQUENCIES)),
       field('Zeitplan', pick(data.timeline, TIMELINES)),
       field('Paket', pick(data.budget, BUDGETS)),
       field('Was macht dich besonders?', text(data.usp, 2000)),
       field('Beispielseiten', text(data.exampleSites, 1000)),
+      field('Anmerkungen', text(data.notes, 2000)),
       origin,
       '',
       '---',
