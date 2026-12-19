@@ -7,7 +7,6 @@ import PageHeader from '@/components/ui/PageHeader'
 import { Section } from '@/components/ui/Section'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { TextField, TextAreaField } from '@/components/ui/Field'
-import Icon from '@/components/ui/Icon'
 import { site } from '@/lib/site'
 import { registerTools, textResult } from '@/lib/webmcp'
 import { getAttribution } from '@/lib/attribution'
@@ -216,43 +215,44 @@ export default function ContactPage() {
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
           {/* Direkte Wege */}
-          <div className="space-y-5">
-            <div className="rounded-lg border border-line-subtle bg-surface-raised p-7">
-              <h2 className="font-display text-display-sm font-normal">{t.directTitle}</h2>
-              <p className="mt-3 leading-relaxed text-ink-secondary">{t.directText}</p>
+          <div>
+            <h2 className="font-display text-display-sm font-normal">{t.directTitle}</h2>
+            <p className="mt-3 leading-relaxed text-ink-secondary">{t.directText}</p>
 
-              <div className="mt-7 space-y-5">
-                <div>
-                  <p className="mb-1.5 text-eyebrow font-semibold uppercase text-ink-muted">
-                    {t.phoneLabel}
-                  </p>
+            {/* Nummer und Adresse gross gesetzt, zwischen Linien. Das sind
+                die zwei Dinge, die man auf dieser Seite sucht. */}
+            <dl className="mt-8 border-b border-line-strong">
+              <div className="border-t border-line-strong py-5">
+                <dt className="font-display text-base italic text-ink-secondary">
+                  {t.phoneLabel}
+                </dt>
+                <dd className="mt-1">
                   <a
                     href={`tel:${site.phone}`}
-                    className="inline-flex items-center gap-2.5 text-lg text-ink transition-colors hover:text-brand"
+                    className="font-display text-display-sm text-ink transition-colors hover:text-brand"
                   >
-                    <Icon name="phone" size={20} className="text-brand" />
                     {site.phoneDisplay}
                   </a>
-                </div>
-
-                <div>
-                  <p className="mb-1.5 text-eyebrow font-semibold uppercase text-ink-muted">
-                    {t.emailLabelShort}
-                  </p>
+                </dd>
+              </div>
+              <div className="border-t border-line-strong py-5">
+                <dt className="font-display text-base italic text-ink-secondary">
+                  {t.emailLabelShort}
+                </dt>
+                <dd className="mt-1">
                   <a
                     href={`mailto:${site.email}`}
-                    className="inline-flex items-center gap-2.5 break-all text-lg text-ink transition-colors hover:text-brand"
+                    className="break-all font-display text-[1.1rem] leading-snug text-ink transition-colors hover:text-brand sm:text-display-sm"
                   >
-                    <Icon name="mail" size={20} className="shrink-0 text-brand" />
                     {site.email}
                   </a>
-                </div>
+                </dd>
               </div>
-            </div>
+            </dl>
 
-            <div className="rounded-lg border border-brand/25 bg-brand-wash p-7">
-              <h2 className="text-lg font-semibold tracking-tight">{t.projectTitle}</h2>
-              <p className="mt-3 leading-relaxed text-ink-secondary">{t.projectText}</p>
+            <div className="mt-10">
+              <h2 className="font-display text-display-sm font-normal">{t.projectTitle}</h2>
+              <p className="mt-3 max-w-md leading-relaxed text-ink-secondary">{t.projectText}</p>
               <ButtonLink href="/start-project" size="md" arrow className="mt-5">
                 {t.projectCta}
               </ButtonLink>
@@ -260,7 +260,7 @@ export default function ContactPage() {
           </div>
 
           {/* Formular */}
-          <div className="rounded-lg border border-line-subtle bg-surface-raised p-7 sm:p-9">
+          <div className="rounded-lg border border-line-strong bg-surface-raised p-7 sm:p-9">
             <h2 className="font-display text-display-sm font-normal">{t.formTitle}</h2>
 
             <form ref={formRef} onSubmit={handleSubmit} noValidate className="mt-7 space-y-5">
@@ -325,9 +325,8 @@ export default function ContactPage() {
               {submitStatus === 'success' && (
                 <p
                   role="status"
-                  className="flex items-start gap-2.5 rounded-md border border-green-700/30 bg-green-50 p-4 text-sm text-green-900"
+                  className="rounded-md border border-green-700/30 bg-green-50 p-4 text-sm text-green-900"
                 >
-                  <Icon name="check" size={18} className="mt-0.5 shrink-0" />
                   {t.successMessage}
                 </p>
               )}

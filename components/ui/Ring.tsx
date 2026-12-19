@@ -9,11 +9,23 @@
  * nach oben rechnet sich aus der Zeilenhoehe (1lh), damit der Ring bei
  * jedem Durchschuss mittig vor der ersten Zeile sitzt.
  */
-export default function Ring({ className = '' }: { className?: string }) {
+export default function Ring({
+  filled = false,
+  center = false,
+  className = '',
+}: {
+  /** Gefuellt zeigt der Ring eine getroffene Auswahl an. */
+  filled?: boolean
+  /** Fuer Zeilen mit items-center: ohne den Abstand nach oben. */
+  center?: boolean
+  className?: string
+}) {
   return (
     <span
       aria-hidden
-      className={`mt-[calc((1lh_-_0.5rem)_/_2)] h-2 w-2 shrink-0 rounded-full border-[1.5px] border-brand ${className}`}
+      className={`h-2 w-2 shrink-0 rounded-full border-[1.5px] border-brand transition-colors duration-200 ${
+        center ? '' : 'mt-[calc((1lh_-_0.5rem)_/_2)]'
+      } ${filled ? 'bg-brand' : ''} ${className}`}
     />
   )
 }

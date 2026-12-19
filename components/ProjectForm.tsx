@@ -4,7 +4,8 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import { Button } from './ui/Button'
 import { TextField, TextAreaField, SelectField, ChoiceTile } from './ui/Field'
-import Icon, { type IconName } from './ui/Icon'
+import Ring from './ui/Ring'
+import { Eyebrow } from './ui/Section'
 import { previewFontClass } from '@/lib/fonts'
 import { getAttribution } from '@/lib/attribution'
 
@@ -106,13 +107,13 @@ export default function ProjectForm({ language }: ProjectFormProps) {
       goalLabel: 'Was soll deine Website erreichen?',
       goalHint: 'Mehrfachauswahl möglich',
       goalOptions: [
-        { value: 'bookings', label: 'Mehr Buchungen', icon: 'calendar' as IconName },
-        { value: 'portfolio', label: 'Portfolio zeigen', icon: 'palette' as IconName },
-        { value: 'info', label: 'Informationen teilen', icon: 'info' as IconName },
-        { value: 'contact', label: 'Kontaktaufnahme', icon: 'mail' as IconName },
-        { value: 'sales', label: 'Produkte verkaufen', icon: 'euro' as IconName },
-        { value: 'events', label: 'Events bewerben', icon: 'ticket' as IconName },
-        { value: 'credibility', label: 'Glaubwürdigkeit zeigen', icon: 'star' as IconName },
+        { value: 'bookings', label: 'Mehr Buchungen' },
+        { value: 'portfolio', label: 'Portfolio zeigen' },
+        { value: 'info', label: 'Informationen teilen' },
+        { value: 'contact', label: 'Kontaktaufnahme' },
+        { value: 'sales', label: 'Produkte verkaufen' },
+        { value: 'events', label: 'Events bewerben' },
+        { value: 'credibility', label: 'Glaubwürdigkeit zeigen' },
       ],
       styleLabel: 'Welcher Stil passt zu dir?',
       styleOptions: [
@@ -220,13 +221,13 @@ export default function ProjectForm({ language }: ProjectFormProps) {
       goalLabel: 'What should your website achieve?',
       goalHint: 'Pick as many as you like',
       goalOptions: [
-        { value: 'bookings', label: 'More bookings', icon: 'calendar' as IconName },
-        { value: 'portfolio', label: 'Show portfolio', icon: 'palette' as IconName },
-        { value: 'info', label: 'Share information', icon: 'info' as IconName },
-        { value: 'contact', label: 'Get in touch', icon: 'mail' as IconName },
-        { value: 'sales', label: 'Sell products', icon: 'euro' as IconName },
-        { value: 'events', label: 'Promote events', icon: 'ticket' as IconName },
-        { value: 'credibility', label: 'Show credibility', icon: 'star' as IconName },
+        { value: 'bookings', label: 'More bookings' },
+        { value: 'portfolio', label: 'Show portfolio' },
+        { value: 'info', label: 'Share information' },
+        { value: 'contact', label: 'Get in touch' },
+        { value: 'sales', label: 'Sell products' },
+        { value: 'events', label: 'Promote events' },
+        { value: 'credibility', label: 'Show credibility' },
       ],
       styleLabel: 'Which style fits you?',
       styleOptions: [
@@ -401,9 +402,11 @@ export default function ProjectForm({ language }: ProjectFormProps) {
   if (submitStatus === 'success') {
     return (
       <section className="mx-auto w-full max-w-2xl px-5 py-32 text-center sm:px-8 md:py-40">
-        <span className="mx-auto mb-7 flex h-16 w-16 items-center justify-center rounded-full border border-brand/40 bg-brand-wash text-brand">
-          <Icon name="check" size={30} />
-        </span>
+        {/* Ein Ring statt eines Hakens im Kreis: das Rad. */}
+        <span
+          aria-hidden
+          className="mx-auto mb-8 block h-14 w-14 rounded-full border-2 border-brand"
+        />
         <h1 className="font-display text-display-md font-normal">{t.successTitle}</h1>
         <p className="mx-auto mt-5 max-w-md text-lead text-ink-secondary">{t.successMessage}</p>
         <Button
@@ -423,16 +426,14 @@ export default function ProjectForm({ language }: ProjectFormProps) {
 
   return (
     <section id="fragebogen" className="mx-auto w-full max-w-3xl px-5 py-28 sm:px-8 md:py-36">
-      <header className="mb-12 text-center">
+      <header className="mb-12">
         <h1 className="font-display text-display-lg font-normal">{t.title}</h1>
-        <p className="mx-auto mt-5 max-w-xl text-lead text-ink-secondary">{t.subtitle}</p>
+        <p className="mt-5 max-w-xl text-lead text-ink-secondary">{t.subtitle}</p>
       </header>
 
       {/* Fortschritt */}
       <div className="mb-10">
-        <p className="mb-3 text-eyebrow font-semibold uppercase text-brand">
-          {t.stepOf(step + 1, totalSteps)}
-        </p>
+        <Eyebrow className="mb-4">{t.stepOf(step + 1, totalSteps)}</Eyebrow>
 
         <ol className="flex gap-2">
           {t.steps.map((label, idx) => (
@@ -446,15 +447,23 @@ export default function ProjectForm({ language }: ProjectFormProps) {
                 className={`w-full text-left ${idx < step ? 'cursor-pointer' : 'cursor-default'}`}
               >
                 <span
-                  className={`block h-1 rounded-full transition-colors duration-300 ${
+                  className={`block h-0.5 transition-colors duration-300 ${
                     idx <= step ? 'bg-brand' : 'bg-line-strong'
                   }`}
                 />
                 <span
-                  className={`mt-2.5 block text-xs font-medium transition-colors ${
+                  className={`mt-3 flex items-baseline gap-2 text-sm font-medium transition-colors ${
                     idx <= step ? 'text-ink' : 'text-ink-muted'
                   }`}
                 >
+                  <span
+                    aria-hidden
+                    className={`font-display text-xl italic leading-none ${
+                      idx <= step ? 'text-brand' : ''
+                    }`}
+                  >
+                    {idx + 1}
+                  </span>
                   {label}
                 </span>
               </button>
@@ -494,7 +503,7 @@ export default function ProjectForm({ language }: ProjectFormProps) {
             </div>
 
             <fieldset>
-              <legend className="mb-4 text-sm font-medium text-ink-secondary">
+              <legend className="mb-4 font-display text-xl leading-snug text-ink">
                 {t.scopeLabel} <span className="text-brand">*</span>
               </legend>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -513,8 +522,8 @@ export default function ProjectForm({ language }: ProjectFormProps) {
             </fieldset>
 
             <fieldset>
-              <legend className="mb-1 text-sm font-medium text-ink-secondary">{t.goalLabel}</legend>
-              <p className="mb-4 text-xs text-ink-muted">{t.goalHint}</p>
+              <legend className="mb-1 font-display text-xl leading-snug text-ink">{t.goalLabel}</legend>
+              <p className="mb-4 text-sm text-ink-muted">{t.goalHint}</p>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {t.goalOptions.map((option) => (
                   <ChoiceTile
@@ -523,7 +532,7 @@ export default function ProjectForm({ language }: ProjectFormProps) {
                     onClick={() => toggleArray('goal', option.value)}
                     className="flex items-center gap-3"
                   >
-                    <Icon name={option.icon} size={20} className="shrink-0 text-brand" />
+                    <Ring center filled={formData.goal.includes(option.value)} />
                     <span className="text-sm font-medium">{option.label}</span>
                   </ChoiceTile>
                 ))}
@@ -536,7 +545,7 @@ export default function ProjectForm({ language }: ProjectFormProps) {
         {step === 1 && (
           <>
             <fieldset>
-              <legend className="mb-4 text-sm font-medium text-ink-secondary">{t.styleLabel}</legend>
+              <legend className="mb-4 font-display text-xl leading-snug text-ink">{t.styleLabel}</legend>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {t.styleOptions.map((option) => (
                   <ChoiceTile
@@ -552,7 +561,7 @@ export default function ProjectForm({ language }: ProjectFormProps) {
             </fieldset>
 
             <fieldset>
-              <legend className="mb-4 text-sm font-medium text-ink-secondary">
+              <legend className="mb-4 font-display text-xl leading-snug text-ink">
                 {t.colorsLabel}
               </legend>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -579,8 +588,8 @@ export default function ProjectForm({ language }: ProjectFormProps) {
             </fieldset>
 
             <fieldset>
-              <legend className="mb-1 text-sm font-medium text-ink-secondary">{t.fontsLabel}</legend>
-              <p className="mb-4 text-xs text-ink-muted">{t.fontsHint}</p>
+              <legend className="mb-1 font-display text-xl leading-snug text-ink">{t.fontsLabel}</legend>
+              <p className="mb-4 text-sm text-ink-muted">{t.fontsHint}</p>
               <div className="grid gap-3 sm:grid-cols-2">
                 {t.fontsOptions.map((option) => (
                   <ChoiceTile
@@ -608,7 +617,7 @@ export default function ProjectForm({ language }: ProjectFormProps) {
         {step === 2 && (
           <>
             <fieldset>
-              <legend className="mb-4 text-sm font-medium text-ink-secondary">
+              <legend className="mb-4 font-display text-xl leading-snug text-ink">
                 {t.budgetLabel}
               </legend>
               <div className="grid gap-3 sm:grid-cols-3">
@@ -626,7 +635,7 @@ export default function ProjectForm({ language }: ProjectFormProps) {
             </fieldset>
 
             <fieldset>
-              <legend className="mb-4 text-sm font-medium text-ink-secondary">
+              <legend className="mb-4 font-display text-xl leading-snug text-ink">
                 {t.targetAudienceLabel}
               </legend>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
