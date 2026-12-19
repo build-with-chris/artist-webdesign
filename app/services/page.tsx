@@ -20,7 +20,7 @@ export default function ServicesPage() {
 
       pricingEyebrow: 'Pakete',
       pricingTitle: 'Preise auf einen Blick',
-      pricingLead: 'Hosting und Pflege sind zusätzlich buchbar und enthalten die Domain.',
+      pricingLead: 'Zu jedem Paket gehören Hosting und Pflege für 20 € im Monat. Die Domain ist darin enthalten.',
 
       draftEyebrow: 'Vor der Entscheidung',
       draftTitle: 'Design-Entwurf für 40 €',
@@ -49,7 +49,7 @@ export default function ServicesPage() {
         {
           title: 'Pflege und Betreuung',
           text: 'Nach dem Launch kannst du entspannen. Änderungen setze ich innerhalb von 24 Stunden um, Urlaubszeiten kündige ich vorher an.',
-          points: ['Änderungen innerhalb von 24 Stunden', 'Technische Wartung und Updates', 'Hosting und SSL-Zertifikat inklusive'],
+          points: ['Änderungen innerhalb von 24 Stunden', 'Technische Wartung und Updates', 'Hosting, Domain und SSL-Zertifikat für 20 € im Monat'],
         },
         {
           title: 'Technik, die trägt',
@@ -77,7 +77,7 @@ export default function ServicesPage() {
 
       pricingEyebrow: 'Packages',
       pricingTitle: 'Prices at a glance',
-      pricingLead: 'Hosting and maintenance can be added and include the domain.',
+      pricingLead: 'Every package comes with hosting and maintenance for €20 a month. The domain is included.',
 
       draftEyebrow: 'Before you decide',
       draftTitle: 'Design draft for €40',
@@ -106,7 +106,7 @@ export default function ServicesPage() {
         {
           title: 'Maintenance and support',
           text: 'After launch you can relax. I make changes within 24 hours and announce holidays in advance.',
-          points: ['Changes within 24 hours', 'Technical maintenance and updates', 'Hosting and SSL certificate included'],
+          points: ['Changes within 24 hours', 'Technical maintenance and updates', 'Hosting, domain and SSL certificate for €20 a month'],
         },
         {
           title: 'Technology that holds up',

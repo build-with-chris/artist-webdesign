@@ -21,7 +21,7 @@ export default function Faq({ language }: { language: 'de' | 'en' }) {
       items: [
         {
           q: 'Was kostet eine Website bei dir?',
-          a: 'Ein Onepager kostet 500 Euro, eine mehrseitige Website 900 Euro. Hosting und Pflege kommen mit 20 Euro im Monat dazu, die Domain ist darin enthalten. Der erste Design-Entwurf kostet 40 Euro und wird bei Buchung angerechnet. Alle Preise sind Endpreise, als Kleinunternehmer berechne ich keine Umsatzsteuer.',
+          a: 'Ein Onepager kostet 500 Euro, eine mehrseitige Website 900 Euro. Hosting und Pflege gehören zu jedem Paket und kosten 20 Euro im Monat, die Domain ist darin enthalten. Der erste Design-Entwurf kostet 40 Euro. Sie werden erst fällig, wenn der Entwurf fertig ist und professionellen Ansprüchen genügt, und bei Buchung angerechnet. Alle Preise sind Endpreise, als Kleinunternehmer berechne ich keine Umsatzsteuer.',
         },
         {
           q: 'Wie lange dauert es, bis meine Seite online ist?',
@@ -57,7 +57,7 @@ export default function Faq({ language }: { language: 'de' | 'en' }) {
       items: [
         {
           q: 'What does a website cost?',
-          a: 'A one-pager costs 500 euros, a multi-page website 900 euros. Hosting and maintenance are 20 euros a month with the domain included. The first design draft costs 40 euros and is credited when you book. All prices are final, as a small business I do not charge VAT.',
+          a: 'A one-pager costs 500 euros, a multi-page website 900 euros. Hosting and maintenance are part of every package and cost 20 euros a month with the domain included. The first design draft costs 40 euros. It is only due once the draft is finished and meets professional standards, and it is credited when you book. All prices are final, as a small business I do not charge VAT.',
         },
         {
           q: 'How long until my site is online?',

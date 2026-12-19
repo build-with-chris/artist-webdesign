@@ -181,7 +181,7 @@ export function openApi() {
             name: { type: 'string' },
             price: { type: 'number', description: 'Price in euros.' },
             billing: { type: 'string', enum: ['once', 'monthly'] },
-            addon: { type: 'boolean', description: 'Only bookable together with a package.' },
+            addon: { type: 'boolean', description: 'Mandatory monthly part of every package, not sold on its own.' },
             summary: text,
             includes: { type: 'array', items: text },
           },

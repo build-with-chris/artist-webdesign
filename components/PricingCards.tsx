@@ -13,8 +13,8 @@ interface PricingCardsProps {
 
 export default function PricingCards({ language, variant = 'full' }: PricingCardsProps) {
   const label = {
-    de: { popular: 'Meist gewählt', cta: 'Dieses Paket anfragen', addon: 'Zusatz' },
-    en: { popular: 'Most chosen', cta: 'Request this package', addon: 'Add-on' },
+    de: { popular: 'Meist gewählt', cta: 'Dieses Paket anfragen', addon: 'Bei jedem Paket' },
+    en: { popular: 'Most chosen', cta: 'Request this package', addon: 'With every package' },
   }[language]
 
   return (

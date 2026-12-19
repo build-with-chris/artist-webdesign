@@ -14,7 +14,7 @@ export interface Package {
   tagline: { de: string; en: string }
   features: { de: string; en: string }[]
   featured?: boolean
-  /** Nur zusaetzlich zu einem Paket buchbar. */
+  /** Laufender Teil jedes Pakets, kein eigenes Angebot. */
   addon?: boolean
 }
 
@@ -49,7 +49,7 @@ export const packages: Package[] = [
       { de: 'Mehrseitige Website oder Anbindung an ein CMS', en: 'Multi-page website or CMS integration' },
       { de: 'Blog, Galerie, Video- oder Buchungsbereiche', en: 'Blog, gallery, video or booking sections' },
       { de: 'Formulare mit Prüfung der Eingaben', en: 'Forms with input validation' },
-      { de: 'Analytics, SEO-Feinschliff und Hosting', en: 'Analytics, SEO fine-tuning and hosting' },
+      { de: 'Analytics und SEO-Feinschliff', en: 'Analytics and SEO fine-tuning' },
     ],
     featured: true,
   },
@@ -60,8 +60,8 @@ export const packages: Package[] = [
     price: { de: '20 €', en: '€20' },
     cadence: { de: 'pro Monat', en: 'per month' },
     tagline: {
-      de: 'Zusätzlich buchbar. Domain ist enthalten.',
-      en: 'Bookable in addition. Domain included.',
+      de: 'Gehört zu jedem Paket. Die Domain ist enthalten.',
+      en: 'Part of every package. The domain is included.',
     },
     features: [
       { de: 'Hosting auf einem schnellen, zuverlässigen Server', en: 'Hosting on a fast, reliable server' },

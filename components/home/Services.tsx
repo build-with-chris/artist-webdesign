@@ -25,7 +25,7 @@ export default function Services({ language }: { language: 'de' | 'en' }) {
         {
           title: 'Betreuung nach dem Launch',
           text: 'Neue Bilder, ein neuer Termin, ein geänderter Text: Du sagst Bescheid, ich setze es um.',
-          points: ['Änderungen innerhalb von 24 Stunden', 'Technische Wartung und Updates', 'Hosting und SSL inklusive'],
+          points: ['Änderungen innerhalb von 24 Stunden', 'Technische Wartung und Updates', 'Hosting, Domain und SSL für 20 € im Monat'],
         },
       ],
     },
@@ -48,7 +48,7 @@ export default function Services({ language }: { language: 'de' | 'en' }) {
         {
           title: 'Support after launch',
           text: 'New photos, a new date, a changed text: you let me know and I take care of it.',
-          points: ['Changes within 24 hours', 'Technical maintenance and updates', 'Hosting and SSL included'],
+          points: ['Changes within 24 hours', 'Technical maintenance and updates', 'Hosting, domain and SSL for €20 a month'],
         },
       ],
     },
