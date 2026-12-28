@@ -49,6 +49,17 @@ export default function Navigation({ language, onLanguageToggle }: NavigationPro
     return () => window.removeEventListener('keydown', onKey)
   }, [mobileMenuOpen])
 
+  // Dreht jemand das Tablet quer, uebernimmt die Leiste mit allen Links.
+  // Bliebe das Menue dabei offen, waere es zwar unsichtbar, die Seite
+  // liesse sich aber nicht mehr scrollen. Die Breite entspricht lg.
+  useEffect(() => {
+    if (!mobileMenuOpen) return
+    const wide = window.matchMedia('(min-width: 1024px)')
+    const onChange = () => wide.matches && setMenuOpenedOn(null)
+    wide.addEventListener('change', onChange)
+    return () => wide.removeEventListener('change', onChange)
+  }, [mobileMenuOpen])
+
   // Nur die Startseite beginnt mit einem dunklen Hero. Ueber ihm laeuft
   // die Leiste hell und transparent, ueberall sonst steht sie auf der
   // hellen Grundflaeche und braucht dunkle Schrift.
@@ -115,14 +126,15 @@ export default function Navigation({ language, onLanguageToggle }: NavigationPro
           <Wordmark onDark={overDarkHero && !scrolled} />
         </Link>
 
-        {/* Links, ab Tablet */}
-        <ul className="hidden items-center gap-1 md:flex">
+        {/* Links erst ab lg. Auf Deutsch braucht die Leiste rund 1000 Pixel,
+            auf einem Tablet im Hochformat ragte der Knopf aus dem Bild. */}
+        <ul className="hidden items-center gap-1 lg:flex">
           {navLinks.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
                 aria-current={isActive(link.href) ? 'page' : undefined}
-                className={`relative rounded-full px-3.5 py-2 text-sm transition-colors ${
+                className={`relative rounded-full px-3 py-2 text-sm transition-colors xl:px-3.5 ${
                   isActive(link.href)
                     ? 'text-ink'
                     : 'text-ink-secondary hover:text-ink'
@@ -132,7 +144,7 @@ export default function Navigation({ language, onLanguageToggle }: NavigationPro
                 {isActive(link.href) && (
                   <span
                     aria-hidden
-                    className="absolute inset-x-3.5 -bottom-0.5 h-px bg-brand"
+                    className="absolute inset-x-3 -bottom-0.5 h-px bg-brand xl:inset-x-3.5"
                   />
                 )}
               </Link>
@@ -157,7 +169,7 @@ export default function Navigation({ language, onLanguageToggle }: NavigationPro
             onClick={() => setMobileMenuOpen(true)}
             aria-label={t.menu}
             aria-expanded={mobileMenuOpen}
-            className="-mr-1 flex h-10 w-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-brand-wash md:hidden"
+            className="-mr-1 flex h-10 w-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-brand-wash lg:hidden"
           >
             <Icon name="menu" />
           </button>
@@ -165,16 +177,17 @@ export default function Navigation({ language, onLanguageToggle }: NavigationPro
         </nav>
       </header>
 
-      {/* Vollbildmenue auf dem Handy. Bewusst ausserhalb des header, damit
-          inset-0 sich auf das Fenster bezieht und nicht auf die Leiste. */}
+      {/* Vollbildmenue auf Handy und Tablet. Bewusst ausserhalb des header,
+          damit inset-0 sich auf das Fenster bezieht und nicht auf die
+          Leiste. Hoehe und Rand wie oben, damit nichts springt. */}
       {mobileMenuOpen && (
           <div
             role="dialog"
             aria-modal="true"
             aria-label="Navigation"
-            className="grain fixed inset-0 z-[100] flex animate-fade-in flex-col bg-surface md:hidden"
+            className="grain fixed inset-0 z-[100] flex animate-fade-in flex-col bg-surface lg:hidden"
           >
-            <div className="flex h-16 items-center justify-between px-5">
+            <div className="flex h-16 shrink-0 items-center justify-between px-5 sm:px-8 md:h-[4.5rem]">
               <Wordmark />
               <button
                 onClick={() => setMobileMenuOpen(false)}
@@ -185,44 +198,49 @@ export default function Navigation({ language, onLanguageToggle }: NavigationPro
               </button>
             </div>
 
-            <nav className="flex flex-1 flex-col justify-center px-5">
-              <ul>
-                {[{ href: '/', label: t.home }, ...navLinks].map((link, idx) => (
-                  <li
-                    key={link.href}
-                    style={{ animationDelay: `${0.04 * idx}s` }}
-                    className="animate-fade-up border-b border-line-subtle last:border-0"
-                  >
-                    <Link
-                      href={link.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      aria-current={isActive(link.href) ? 'page' : undefined}
-                      className={`flex items-center justify-between py-4 font-display text-2xl transition-colors ${
-                        isActive(link.href) ? 'text-brand' : 'text-ink hover:text-brand'
-                      }`}
+            {/* Auf einem quer gehaltenen Handy passen nicht alle Links
+                untereinander. Dann scrollt dieser Teil, der Knopf zum
+                Schliessen bleibt stehen. */}
+            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+              <nav className="flex flex-1 flex-col justify-center px-5 sm:px-8">
+                <ul>
+                  {[{ href: '/', label: t.home }, ...navLinks].map((link, idx) => (
+                    <li
+                      key={link.href}
+                      style={{ animationDelay: `${0.04 * idx}s` }}
+                      className="animate-fade-up border-b border-line-subtle last:border-0"
                     >
-                      {link.label}
-                      <Icon name="arrow-right" size={20} className="opacity-40" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+                      <Link
+                        href={link.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        aria-current={isActive(link.href) ? 'page' : undefined}
+                        className={`flex items-center justify-between py-4 font-display text-2xl transition-colors ${
+                          isActive(link.href) ? 'text-brand' : 'text-ink hover:text-brand'
+                        }`}
+                      >
+                        {link.label}
+                        <Icon name="arrow-right" size={20} className="opacity-40" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
 
-            <div className="space-y-3 px-5 pb-10">
-              <ButtonLink
-                href="/start-project"
-                size="lg"
-                arrow
-                className="w-full"
-              >
-                {t.cta}
-              </ButtonLink>
-              <p className="text-center text-sm text-ink-muted">
-                {language === 'de'
-                  ? 'Antwort in der Regel am selben Tag'
-                  : 'Usually answered the same day'}
-              </p>
+              <div className="space-y-3 px-5 pb-10 sm:px-8">
+                <ButtonLink
+                  href="/start-project"
+                  size="lg"
+                  arrow
+                  className="w-full"
+                >
+                  {t.cta}
+                </ButtonLink>
+                <p className="text-center text-sm text-ink-muted">
+                  {language === 'de'
+                    ? 'Antwort in der Regel am selben Tag'
+                    : 'Usually answered the same day'}
+                </p>
+              </div>
             </div>
           </div>
       )}
