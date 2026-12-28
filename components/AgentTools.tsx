@@ -2,9 +2,9 @@
 
 import { useEffect } from 'react'
 import { site } from '@/lib/site'
-import { draftOffer, packages } from '@/lib/packages'
+import { draftOffer, fullName, packages } from '@/lib/packages'
 import { projects } from '@/lib/projects'
-import { draftSummary, pages, processSummary } from '@/lib/agents'
+import { careSummary, draftSummary, pages, processSummary } from '@/lib/agents'
 import { languageOf, languageSchema, registerTools, textResult, type AgentTool } from '@/lib/webmcp'
 
 /**
@@ -25,7 +25,7 @@ const tools: AgentTool[] = [
       return textResult({
         packages: packages.map((pkg) => ({
           id: pkg.id,
-          name: pkg.name,
+          name: fullName(pkg, lang),
           priceEur: pkg.amount,
           price: pkg.price[lang],
           ...(pkg.cadence ? { per: pkg.cadence[lang] } : {}),
@@ -33,6 +33,7 @@ const tools: AgentTool[] = [
           summary: pkg.tagline[lang],
           includes: pkg.features.map((f) => f[lang]),
         })),
+        careTerms: careSummary[lang],
         designDraft: { priceEur: draftOffer.amount, summary: draftSummary[lang] },
         vatNote: site.vatNote[lang],
         process: processSummary[lang],

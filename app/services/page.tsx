@@ -20,7 +20,7 @@ export default function ServicesPage() {
 
       pricingEyebrow: 'Pakete',
       pricingTitle: 'Preise auf einen Blick',
-      pricingLead: 'Zu jedem Paket gehören Hosting und Pflege für 20 € im Monat. Die Domain ist darin enthalten.',
+      pricingLead: 'Einmal für die Website, dazu Hosting und Pflege ab 20 € im Monat. Die Domain ist darin enthalten.',
 
       draftEyebrow: 'Vor der Entscheidung',
       draftTitle: 'Design-Entwurf für 40 €',
@@ -48,8 +48,8 @@ export default function ServicesPage() {
         },
         {
           title: 'Pflege und Betreuung',
-          text: 'Nach dem Launch kannst du entspannen. Änderungen setze ich innerhalb von 24 Stunden um, Urlaubszeiten kündige ich vorher an.',
-          points: ['Änderungen innerhalb von 24 Stunden', 'Technische Wartung und Updates', 'Hosting, Domain und SSL-Zertifikat für 20 € im Monat'],
+          text: 'Nach dem Launch kannst du entspannen. Ich halte die Technik aktuell und setze deine Änderungen um. Showtage und Urlaub kündige ich vorher an.',
+          points: ['Ab 20 € im Monat mit Hosting, Domain und SSL-Zertifikat', 'Technische Wartung und Updates', 'Ab der Stufe Pflege: kleine Änderungen in 24 Stunden an Werktagen'],
         },
         {
           title: 'Technik, die trägt',
@@ -77,7 +77,7 @@ export default function ServicesPage() {
 
       pricingEyebrow: 'Packages',
       pricingTitle: 'Prices at a glance',
-      pricingLead: 'Every package comes with hosting and maintenance for €20 a month. The domain is included.',
+      pricingLead: 'Once for the website, plus hosting and maintenance from €20 a month. The domain is included.',
 
       draftEyebrow: 'Before you decide',
       draftTitle: 'Design draft for €40',
@@ -105,8 +105,8 @@ export default function ServicesPage() {
         },
         {
           title: 'Maintenance and support',
-          text: 'After launch you can relax. I make changes within 24 hours and announce holidays in advance.',
-          points: ['Changes within 24 hours', 'Technical maintenance and updates', 'Hosting, domain and SSL certificate for €20 a month'],
+          text: 'After launch you can relax. I keep the technology up to date and make your changes. I announce show days and holidays in advance.',
+          points: ['From €20 a month with hosting, domain and SSL certificate', 'Technical maintenance and updates', 'From the Care plan: small changes within 24 hours on working days'],
         },
         {
           title: 'Technology that holds up',

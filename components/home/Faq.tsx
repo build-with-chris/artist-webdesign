@@ -21,7 +21,7 @@ export default function Faq({ language }: { language: 'de' | 'en' }) {
       items: [
         {
           q: 'Was kostet eine Website bei dir?',
-          a: 'Ein Onepager kostet 500 Euro, eine mehrseitige Website 900 Euro. Hosting und Pflege gehören zu jedem Paket und kosten 20 Euro im Monat, die Domain ist darin enthalten. Der erste Design-Entwurf kostet 40 Euro. Sie werden erst fällig, wenn der Entwurf fertig ist und professionellen Ansprüchen genügt, und bei Buchung angerechnet. Alle Preise sind Endpreise, als Kleinunternehmer berechne ich keine Umsatzsteuer.',
+          a: 'Ein Onepager kostet 500 Euro, eine mehrseitige Website 900 Euro. Dazu gehört immer eine von drei Stufen für Hosting und Pflege. Sie kosten 20, 35 oder 50 Euro im Monat, je nachdem, wie oft sich bei dir etwas ändert. Die Domain ist darin enthalten. Der erste Design-Entwurf kostet 40 Euro. Sie werden erst fällig, wenn der Entwurf fertig ist und professionellen Ansprüchen genügt, und bei Buchung angerechnet. Alle Preise sind Endpreise, als Kleinunternehmer berechne ich keine Umsatzsteuer.',
         },
         {
           q: 'Wie lange dauert es, bis meine Seite online ist?',
@@ -33,7 +33,7 @@ export default function Faq({ language }: { language: 'de' | 'en' }) {
         },
         {
           q: 'Kann ich später selbst Inhalte ändern?',
-          a: 'Kleine Änderungen zeige ich dir nach dem Launch. Wenn du magst, übernehme ich sie im Rahmen der Pflege: Du schickst mir das neue Bild oder den neuen Text, ich setze es innerhalb von 24 Stunden um. Ausgenommen sind Urlaubszeiten, die ich vorher ankündige.',
+          a: 'Kleine Änderungen zeige ich dir nach dem Launch. Wenn du magst, übernehme ich sie: Du schickst mir das neue Bild oder den neuen Text. In der Stufe Hosting ist eine kleine Änderung im Monat enthalten, fertig in drei Werktagen. In der Stufe Pflege sind es bis zu drei, fertig in 24 Stunden an Werktagen. Showtage und Urlaub kündige ich vorher an.',
         },
         {
           q: 'Schreibst du jede Zeile selbst?',
@@ -57,7 +57,7 @@ export default function Faq({ language }: { language: 'de' | 'en' }) {
       items: [
         {
           q: 'What does a website cost?',
-          a: 'A one-pager costs 500 euros, a multi-page website 900 euros. Hosting and maintenance are part of every package and cost 20 euros a month with the domain included. The first design draft costs 40 euros. It is only due once the draft is finished and meets professional standards, and it is credited when you book. All prices are final, as a small business I do not charge VAT.',
+          a: 'A one-pager costs 500 euros, a multi-page website 900 euros. One of three plans for hosting and maintenance always comes with it. They cost 20, 35 or 50 euros a month, depending on how often things change for you. The domain is included. The first design draft costs 40 euros. It is only due once the draft is finished and meets professional standards, and it is credited when you book. All prices are final, as a small business I do not charge VAT.',
         },
         {
           q: 'How long until my site is online?',
@@ -69,7 +69,7 @@ export default function Faq({ language }: { language: 'de' | 'en' }) {
         },
         {
           q: 'Can I change content myself later?',
-          a: 'I show you the small edits after launch. If you prefer, I handle them as part of the maintenance: you send the new image or text and I put it live within 24 hours. Holidays are excluded and announced in advance.',
+          a: 'I show you the small edits after launch. If you prefer, I handle them: you send me the new image or text. The Hosting plan includes one small change a month, done within three working days. The Care plan includes up to three, done within 24 hours on working days. I announce show days and holidays in advance.',
         },
         {
           q: 'Do you write every line yourself?',

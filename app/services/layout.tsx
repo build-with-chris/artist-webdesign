@@ -7,7 +7,7 @@ const path = '/services'
 export const metadata: Metadata = pageMetadata({
   title: 'Leistungen und Preise für deine Website',
   description:
-    'Onepager für 500 €, mehrseitige Website für 900 €, Hosting und Pflege für 20 € im Monat mit Domain. Vorher ein Design-Entwurf für 40 €, der angerechnet wird.',
+    'Onepager für 500 €, mehrseitige Website für 900 €, Hosting und Pflege ab 20 € im Monat mit Domain. Vorher ein Design-Entwurf für 40 €, der angerechnet wird.',
   path,
 })
 

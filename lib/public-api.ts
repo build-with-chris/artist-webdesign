@@ -1,7 +1,7 @@
 import { site } from './site'
-import { draftOffer, packages } from './packages'
+import { draftOffer, fullName, packages } from './packages'
 import { projects } from './projects'
-import { draftSummary, pages, processSummary } from './agents'
+import { careSummary, draftSummary, pages, processSummary } from './agents'
 
 /**
  * Oeffentliche Lese-API unter /api/v1 fuer Agenten und andere Programme.
@@ -38,13 +38,14 @@ export function packagesData() {
     currency: 'EUR',
     packages: packages.map((pkg) => ({
       id: pkg.id,
-      name: pkg.name,
+      name: fullName(pkg),
       price: pkg.amount,
       billing: pkg.cadence ? 'monthly' : 'once',
       addon: Boolean(pkg.addon),
       summary: pkg.tagline,
       includes: pkg.features,
     })),
+    careTerms: careSummary,
     designDraft: { price: draftOffer.amount, summary: draftSummary },
     vatNote: site.vatNote,
     process: processSummary,
@@ -181,7 +182,10 @@ export function openApi() {
             name: { type: 'string' },
             price: { type: 'number', description: 'Price in euros.' },
             billing: { type: 'string', enum: ['once', 'monthly'] },
-            addon: { type: 'boolean', description: 'Mandatory monthly part of every package, not sold on its own.' },
+            addon: {
+              type: 'boolean',
+              description: 'Monthly hosting and maintenance plan. Every website comes with exactly one of them, they are not sold on their own.',
+            },
             summary: text,
             includes: { type: 'array', items: text },
           },
@@ -192,6 +196,7 @@ export function openApi() {
           properties: {
             currency: { type: 'string', const: 'EUR' },
             packages: { type: 'array', items: { $ref: '#/components/schemas/Package' } },
+            careTerms: text,
             designDraft: {
               type: 'object',
               properties: { price: { type: 'number' }, summary: text },
@@ -201,7 +206,7 @@ export function openApi() {
             process: text,
             links: links('details', 'requestProject'),
           },
-          required: ['currency', 'packages', 'designDraft', 'vatNote', 'process', 'links'],
+          required: ['currency', 'packages', 'careTerms', 'designDraft', 'vatNote', 'process', 'links'],
         },
         Project: {
           type: 'object',

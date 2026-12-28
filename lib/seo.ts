@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { site } from './site'
-import { draftOffer, packages } from './packages'
+import { draftOffer, fullName, packages } from './packages'
 import { projects } from './projects'
 
 /**
@@ -87,7 +87,7 @@ const address = {
 function offers() {
   const items = packages.map((pkg) => ({
     '@type': 'Offer',
-    name: pkg.name,
+    name: fullName(pkg),
     description: `${pkg.tagline.de} ${pkg.features.map((f) => f.de).join('. ')}.`,
     url: `${site.url}/services`,
     priceCurrency: 'EUR',
@@ -102,7 +102,7 @@ function offers() {
           },
         }
       : { price: pkg.amount }),
-    itemOffered: { '@type': 'Service', name: `${pkg.name}: ${pkg.tagline.de}` },
+    itemOffered: { '@type': 'Service', name: `${fullName(pkg)}: ${pkg.tagline.de}` },
   }))
 
   items.push({
